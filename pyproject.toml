@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-reader"
+version = "1.0.0"
+description = "Reads invoices and contracts, and knows which values a person must check"
+requires-python = ">=3.12"
+dependencies = [
+  "editdistance>=0.8",
+  "fastapi>=0.115",
+  "numpy>=2.0",
+  "pillow>=11",
+  "prometheus-client>=0.21",
+  "pypdfium2>=4.30",
+  "python-multipart>=0.0.18",
+  "scipy>=1.14",
+  "torch>=2.6",
+  "transformers>=4.57",
+  "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+demo = ["gradio>=5"]
+vision = ["accelerate>=1.2", "peft>=0.15", "torchvision>=0.21"]
+experiments = ["matplotlib>=3.9", "reportlab>=4.2", "scikit-learn>=1.6"]
+dev = ["httpx>=0.27", "pytest>=8.3", "ruff>=0.8", "scikit-learn>=1.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+extend-exclude = ["space-upload"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = [
+  "B008", # FastAPI declares dependencies as default values
+  "E501", # the formatter wraps code, and long strings stay readable
+]

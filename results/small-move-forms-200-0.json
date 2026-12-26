@@ -1,0 +1,71 @@
+{
+ "valid": {
+  "advertiser": 0.97,
+  "agency": 0.8695652173913043,
+  "contract_num": 1.0,
+  "flight_from": 0.9847715736040609,
+  "flight_to": 1.0,
+  "gross_amount": 1.0,
+  "product": 0.9538461538461539,
+  "tv_address": 0.77,
+  "property": 0.956989247311828,
+  "line_item": 0.8104878858280783,
+  "macro": 0.9315660077981425,
+  "micro": 0.8598574821852731,
+  "header": 0.9517923362175525,
+  "inside_lines": {
+   "channel": 0.9450222882615156,
+   "program_desc": 0.8698969858832507,
+   "program_start_date": 0.9938472674629026,
+   "program_end_date": 0.9916333212077119,
+   "sub_amount": 0.9793169793169794
+  },
+  "seconds_per_page": 0.10928659664618003
+ },
+ "test": {
+  "advertiser": 0.95,
+  "agency": 0.9487179487179487,
+  "contract_num": 1.0,
+  "flight_from": 0.9743589743589743,
+  "flight_to": 0.9887640449438202,
+  "gross_amount": 0.9928057553956835,
+  "product": 0.946236559139785,
+  "tv_address": 0.8642857142857143,
+  "property": 0.9498069498069498,
+  "line_item": 0.8171878972794304,
+  "macro": 0.9432163843928306,
+  "micro": 0.8686966328338972,
+  "header": 0.9577836411609498,
+  "inside_lines": {
+   "channel": 0.962105872143477,
+   "program_desc": 0.875996700577399,
+   "program_start_date": 0.9903954802259887,
+   "program_end_date": 0.9883687943262411,
+   "sub_amount": 0.9912854030501089
+  },
+  "seconds_per_page": 0.11903663722652631
+ },
+ "new": {
+  "advertiser": 0.5828877005347594,
+  "agency": 0.31343283582089554,
+  "contract_num": 0.6006600660066007,
+  "flight_from": 0.7680608365019012,
+  "flight_to": 0.7293233082706767,
+  "gross_amount": 0.9238845144356955,
+  "product": 0.46408839779005523,
+  "tv_address": 0.19626168224299065,
+  "property": 0.23728813559322035,
+  "line_item": 0.06240084611316764,
+  "macro": 0.48782883233099633,
+  "micro": 0.2221693058697464,
+  "header": 0.5546588407923698,
+  "inside_lines": {
+   "channel": 0.8708010335917312,
+   "program_desc": 0.09296585767174002,
+   "program_start_date": 0.7665869045029367,
+   "program_end_date": 0.912291169451074,
+   "sub_amount": 0.7197894233070112
+  },
+  "seconds_per_page": 0.10915640290961208
+ }
+}

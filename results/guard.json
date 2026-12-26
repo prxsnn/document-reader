@@ -1,0 +1,43 @@
+{
+ "least": 0.6053571045031305,
+ "valid": {
+  "documents": 100,
+  "let in": 95,
+  "likeness": [
+   0.605,
+   0.794,
+   0.934,
+   0.995
+  ]
+ },
+ "test": {
+  "documents": 140,
+  "let in": 128,
+  "likeness": [
+   0.595,
+   0.776,
+   0.935,
+   1.0
+  ]
+ },
+ "new": {
+  "documents": 201,
+  "let in": 0,
+  "likeness": [
+   0.145,
+   0.195,
+   0.36,
+   0.557
+  ]
+ },
+ "registration": {
+  "documents": 1915,
+  "let in": 0,
+  "likeness": [
+   0.118,
+   0.137,
+   0.158,
+   0.187
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{"corrected": 0, "seconds": 0, "new form": {"header": 0.6245, "line_item": 0.022, "micro": 0.1854}, "known forms": {"header": 0.9595, "line_item": 0.8071, "micro": 0.8617}}
+{"corrected": 1, "seconds": 55, "new form": {"header": 0.892, "line_item": 0.0921, "micro": 0.3198}, "known forms": {"header": 0.9287, "line_item": 0.7456, "micro": 0.8104}}
+{"corrected": 3, "seconds": 59, "new form": {"header": 0.9141, "line_item": 0.0912, "micro": 0.3461}, "known forms": {"header": 0.9345, "line_item": 0.7463, "micro": 0.813}}
+{"corrected": 5, "seconds": 89, "new form": {"header": 0.9075, "line_item": 0.1786, "micro": 0.4063}, "known forms": {"header": 0.9337, "line_item": 0.75, "micro": 0.8154}}
+{"corrected": 10, "seconds": 89, "new form": {"header": 0.9345, "line_item": 0.4789, "micro": 0.6231}, "known forms": {"header": 0.9358, "line_item": 0.7409, "micro": 0.8104}}
+{"corrected": 20, "seconds": 226, "new form": {"header": 0.9294, "line_item": 0.4316, "micro": 0.5883}, "known forms": {"header": 0.9337, "line_item": 0.7756, "micro": 0.8322}}

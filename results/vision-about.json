@@ -1,0 +1,13 @@
+{
+ "base": "Qwen/Qwen3-VL-2B-Instruct",
+ "split": "forms",
+ "documents": 200,
+ "out": "models/vision",
+ "rounds": 3,
+ "rate": 0.0001,
+ "rank": 16,
+ "together": 4,
+ "four_bit": false,
+ "pages": 516,
+ "steps": 387
+}

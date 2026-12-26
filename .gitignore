@@ -1,0 +1,13 @@
+.venv/
+data/
+files/
+models/
+space-upload/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+*.db
+results/*.pkl
+results/pages-*.jsonl
