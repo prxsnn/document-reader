@@ -170,3 +170,25 @@ a process of its own, and the main process never asks.
 
 Visitors who are not signed in to Hugging Face get almost no GPU time, so they would only see the small reader. The page now says which readers took part and why. For the three made-up examples, it uses
 what the vision model wrote earlier, and says so. The comparison of the readers and the checks still run live.
+
+## 25. The limits had too few documents behind them
+
+Before interviews I tried to break my own result. I put the 97 documents that set the limits and the 134 test documents together and divided them 1,000 other ways. In 42% of the divisions no limit for the numbers could be proved, because one
+document with two wrong dates can block it. Then only names pass, and the share falls from 85% to about 45%. The errors stayed at 0.3%. So the promise was sound, but how much passes was partly luck.
+
+Three ways out:
+
+- **Allow more errors.** Rejected. 1% is the promise.
+- **Drop the document that blocks.** Rejected. That is choosing the result.
+- **More documents.** With 130, a limit could be proved in 91% of the divisions, with 160 always. No model was trained on the 134 test documents, so they can support the limits too.
+
+At the limits that the service already used, all 231 documents together have 3 of 847 wrong numbers and 1 of 907 wrong names. Both are proved below 1%, so the limits stay as they are. The price: these documents are used up. The next version needs a new test set.
+
+## 26. Names it has never seen are reported apart
+
+Many test documents name an advertiser or a station that also stands in training. Removing them would test something that does not happen, since customers come back. Hiding it would be wrong too. So the result is split: known names are read right in 96.6% of the cases and
+new ones in 92.3%. Of the new ones 69% pass instead of 84%, and 1 of 180 is wrong. The models are less sure about new names, as they should be.
+
+## 27. The rule from entry 17, tested without it
+
+I had seen test mistakes before I wrote that rule. With both readers the result without it is the same: 84.6% pass, 4 of 1,012 wrong. The second reader already catches these cases. The rule stays for the times without a GPU.

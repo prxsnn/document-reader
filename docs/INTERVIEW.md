@@ -1,8 +1,7 @@
 # Interview pack
 
-Every number here comes from `results/`. Say only what you can defend. If you have not deployed it yet, say
-"it runs locally and is ready to deploy". If you have not run the notebook yet, say "the fine-tuning code is ready, I have not trained the large
-model yet". Say "I built this with an AI assistant and can explain every decision" if asked. Then show it.
+Every number here comes from `results/`. Say only what you can defend. For everything about data, splits, leakage
+and testing, read [`EVALUATION.md`](EVALUATION.md) first. Say "I built this with an AI assistant and can explain every decision" if asked. Then show it.
 
 ## Level 1: tell the story
 
@@ -44,7 +43,7 @@ Show `examples/known-form-wrong-total.pdf` in the demo while you talk.
 2. The guard compares the first page with the forms from training. Its likeness of 0.60 is just above the limit of 0.57, so it is a known form.
 3. The model names each word. "$13,055.00" is the total, and it is very sure.
 4. The lines are added up. They give $12,055.00. So the total and all lines go to a person, however sure the model is.
-5. The contract number and the dates pass. The advertiser goes to a person, because no limit could be proved for names.
+5. The contract number and the dates pass. The advertiser passes only if the vision model read the same name and is sure enough. Without a GPU it goes to a person, because the first reader alone has no limit for names.
 6. The person sees the page with a box around each value and the reason. Their correction is stored for the next training.
 7. A random 2% of the values that passed also go to a person. That is how we would notice if the approvals went wrong.
 
@@ -104,13 +103,13 @@ or random check.
 The first answer wins. The second person gets an error, not silence. SQLite takes one writer at a time, so for many people I would move it to Postgres.
 
 **How did you test it?**
-67 tests. Units such as dates, rows, limits and sums, and the whole service with a fake reader. One test turns a page in all 16 ways and checks that there is ink inside every word's
+68 tests. Units such as dates, rows, limits and sums, and the whole service with a fake reader. One test turns a page in all 16 ways and checks that there is ink inside every word's
 box. The models are measured by the scripts, on documents they never saw.
 
 ## Level 4: advanced
 
 **You show 0.6% wrong for numbers. Can you promise 1%?**
-Not from the test alone. 3 of 486 fits any true rate up to 1.6%. The limit was chosen on other documents, where 0 of 361 were wrong, so at most 0.8% there. Values from one document are not
+Not from the test alone. 3 of 486 fits any true rate up to 1.6%. On all 231 documents that no model was trained on it is 3 of 847, so at most 0.9%. Values from one document are not
 independent either. That is why a random 2% is checked for ever.
 
 **The benchmark said it works. Why did the service fail at first?**
@@ -122,7 +121,7 @@ Little, on known forms. Once missing and impossible values are taken out, almost
 day when a new model is weaker.
 
 **You added the rule for missing values after looking at the test. Isn't that cheating?**
-It is a weakness, and the README says so. The same mistakes were at the top of the validation list, and the rule is plain business sense. But a fresh test set would be the clean proof.
+It is a weakness, and the README says so. The same mistakes were at the top of the validation list, and the rule is plain business sense. And I tested what it does: with both readers, the result without the rule is the same, 84.6% and 4 of 1,012 wrong.
 
 **Why not conformal prediction?**
 It is the same family. Conformal gives sets that contain the truth with some chance. Here the business question is a single number: the error among approved values. Learn-then-Test answers that directly.
@@ -135,8 +134,8 @@ the same, 21% and 19%. So more wrong values pass. A better model does not replac
 Not here. I also tried distances between the model's inner vectors. They separate the two groups with an AUC of 0.957. The form's words reach 0.9997 and are easier to explain.
 
 **Isn't your guard test circular?**
-Partly. New forms were chosen with a likeness of the same kind. So I added 1,915 documents of another type that had no part in it: none got through. The test I still want is a new
-station whose form differs only slightly.
+Partly. New forms were chosen with a likeness of the same kind. So I added 1,915 documents of another type that had no part in it: none got through. And I looked at the documents near the guard's limit. Just above it 1 of 143
+passed values is wrong, just below it would be 9 of 188. So the limit stands in the right place.
 
 **How would you handle a known form that changes a little?**
 The guard may let it in. Then the sum check, the printed-on-page check and the random 2% are the net. I would also watch the mean likeness for each sender.
@@ -181,6 +180,6 @@ Practise these out loud, one at a time. Answer first, then open the hint.
 3. "You changed the labels and then you score well." <details><summary>Hint</summary>The 64.5 uses the published labels. The repair is a rule on the printed text, no model takes part.</details>
 4. "Your guard rejects every new form. So a new supplier means full manual work." <details><summary>Hint</summary>At first, yes. Then script 09: a few corrected documents teach the form. Ten documents lift header fields from 62% to 93%, in 90 seconds.</details>
 5. "6% of the known forms are rejected too. Isn't that waste?" <details><summary>Hint</summary>Yes, it is the price, and it is a setting. Compare the cost of a check with the cost of a wrong payment.</details>
-6. "TV ads? We do insurance claims." <details><summary>Hint</summary>Fields and labels change, about 100 labelled documents for the limit. The method does not know what an advertiser is.</details>
+6. "TV ads? We do insurance claims." <details><summary>Hint</summary>Fields and labels change, 160 to 200 labelled documents for the limit. The method does not know what an advertiser is.</details>
 7. "Which part did you write yourself?" <details><summary>Hint</summary>Be honest about the assistant. Then offer to write `choose_limit` on the whiteboard.</details>
 8. "Tell me something that failed." <details><summary>Hint</summary>Addresses at 55% because of my own joining code. The first guard with inner vectors. The promise that broke on real PDFs. No limit for lines.</details>

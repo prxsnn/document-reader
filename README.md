@@ -8,7 +8,7 @@ This reader decides **which values can skip the person**, and notices when it me
 **Results on real invoices and contracts for TV advertising**
 
 - **Known forms.** **85%** of all header values pass without a person, and 4 of those 1,011 differ from the labels (0.4%). In 2 of the 4 the invoice is right
-  and the label is missing.
+  and the label is missing. Checked again on all 231 documents that no model was trained on: 4 of 1,754.
 - **Two readers.** A small layout model reads words and places. A fine-tuned Qwen3-VL-2B looks at the picture. Alone, the first may pass only 40% of the
   values, and the second none. What both agree on is safe enough to pass.
 - **New forms.** The layout model alone would pass 80% of the numbers there, and **1 in 5 of those is wrong**. With both readers it is 1 in 38. That is still too many, so
@@ -115,6 +115,15 @@ On original PDFs, with at most 1% errors allowed. The limits were set on 97 othe
 - The guard refuses 6% of the known forms. That is the price.
 - The new forms were chosen by the same kind of likeness that the guard uses. An independent check: it refused all 1,915 registration forms of the same benchmark.
 
+### Is it luck, or leakage?
+
+I tried to break this result. Only 2 of 140 test documents share a contract with training. For names that training never saw, 69% pass instead of 84%, with 1 of 180 wrong.
+
+Dividing the documents 1,000 other ways showed a weakness: **97 documents are too few to set the limits.** In 42% of the divisions no limit for the numbers could be proved, so on average only 67% passed. The errors stayed at 0.3%.
+With 160 or more documents a limit could always be proved. So the limits were confirmed on all 231 documents that no model was trained on: 3 of 847 numbers and 1 of 907 names and addresses are wrong.
+
+[`docs/EVALUATION.md`](docs/EVALUATION.md) has every check, with the splits, the reasons and the questions to expect.
+
 ### Learning a new form
 
 ![Learning a new form](results/figures/learning.png)
@@ -161,12 +170,12 @@ Callers send `Authorization: Bearer <key>`. Full reference at `/docs`.
 
 ## Limits
 
-- **One kind of document.** TV ad invoices and contracts, in English. Another kind needs its own labels: about 200 documents to train and 100 for the limits.
-- **The promise is for forms like those 97 documents.** A known form that changes a little can get past the guard.
+- **One kind of document.** TV ad invoices and contracts, in English. Another kind needs its own labels: about 200 documents to train and 160 to 200 for the limits.
+- **The promise is for forms like those it was measured on.** A known form that changes a little can get past the guard. Near the guard's limit, 1 of 143 passed values was wrong.
 - **It trusts the PDF's text.** One of the three wrong values is a digit that is missing in the PDF's own text layer.
-- **Values of one document are not independent,** so the 95% is approximate. The random 2% that a person sees anyway is there to measure the real error.
-- **New forms were chosen by similarity,** so they are clearly different. Forms that differ slightly are the harder case, and are not measured.
-- **The rule for missing and impossible values came last.** I added it after seeing such mistakes in both the validation and the test documents.
+- **Values of one document are not independent,** so the 95% is approximate. Counted by document, 3 of 134 have a wrong value that passed. The random 2% that a person sees anyway is there to measure the real error.
+- **New forms were chosen by similarity,** so most are clearly different. 31 test documents lie just below the guard's limit. Without the guard, 9 of 188 passed values there would be wrong.
+- **The rule for missing and impossible values came last.** I added it after seeing such mistakes in both the validation and the test documents. With both readers it changes nothing: without it, 84.6% pass and 4 of 1,012 are wrong.
 - **Pictures without text** are read by the vision model only, less well, and never pass.
 - **The numbers come from pages that the vision model read on a Colab GPU.** They went through the service's own code: 207 of 207 values were the same as in the experiment. The live page gives the
   same result on the made-up example as a run on a CPU, but the real test documents were not sent through it.
@@ -179,10 +188,10 @@ src/document_reader/   the reader, the guard, the approval rule, the desk and th
 app.py                 the demo
 examples/              three made-up documents
 notebooks/             fine-tuning of the vision model on a free GPU
-scripts/               numbered experiments, 00 to 12
+scripts/               numbered experiments, 00 to 14
 results/               every number and chart in this file
 tests/                 68 tests
-docs/                  study guide, interview questions, data and deployment
+docs/                  study guide, evaluation, interview questions, data and deployment
 ```
 
 Data: [VRDU](https://github.com/google-research-datasets/vrdu) by Google. It names no licence, so nothing of it is in this repository. A script downloads it.
