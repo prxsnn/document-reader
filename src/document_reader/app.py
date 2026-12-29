@@ -27,6 +27,8 @@ def from_environment():
     engine = Engine(env.get("MODEL", "models/small"), vision)
     folder = Path(env.get("STATE", "files"))
     folder.mkdir(parents=True, exist_ok=True)
+    if not env.get("SERVICE_KEY"):
+        logging.warning("SERVICE_KEY is not set: everyone who reaches this service may use it")
     return create_app(
         engine,
         Desk(folder / "desk.db"),

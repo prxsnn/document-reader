@@ -2,6 +2,8 @@
 
 Each entry says what I chose, what else I looked at, and which number decided it. Results are in `results/`.
 
+The numbers in an entry are those of the day it was written. Entries 29 to 33 changed the rule for what passes, so the final numbers are there and in the [README](README.md).
+
 ## 1. The question is not "how good is the reader", but "what may skip a person"
 
 Every vendor reports accuracy. A finance team needs something else: which values can go into the books unseen, and how many of those
@@ -154,7 +156,7 @@ On new forms the vision model alone reads better than both together (84% and 81%
 ## 22. Each number of readers has its own limits
 
 The limit for two readers must not be used when only one has read the page. So a reading carries the limits of the readers that took part. If the GPU is busy, the layout model works
-alone and names and addresses go to a person again. The service gets slower to pass values, never less careful.
+alone and names and addresses go to a person again. The service gets slower to pass values, and it is a little less careful: see entry 36.
 
 ## 23. The online page crashed at the first start
 
@@ -192,3 +194,78 @@ new ones in 92.3%. Of the new ones 69% pass instead of 84%, and 1 of 180 is wron
 ## 27. The rule from entry 17, tested without it
 
 I had seen test mistakes before I wrote that rule. With both readers the result without it is the same: 84.6% pass, 4 of 1,012 wrong. The second reader already catches these cases. The rule stays for the times without a GPU.
+
+## 28. When both readers find nothing, that is no proof
+
+On new forms 45 of 813 values with over 90% sureness are wrong. In 30 of them both readers said "not on this page". The formula for agreement treats two readers as independent witnesses, but both learned from the same forms and miss the same new places.
+Sending a blank TV station to a person, because every ad order names one, halves these mistakes (22 of 788) for 0.3 points less that pass on known forms. It is in the service for new forms only: such a blank now says "not found" and
+comes first in the list, instead of last with "0.99 sure". **Why not on known forms?** There it would not have stopped a single mistake. **Why not take the lower sureness for every agreement?** Then 79% pass on known forms instead of 83% (measured again after entry 29), and new forms go to a person anyway.
+**Why not treat every blank like this?** An agency or an address is often really missing on a new form (82 of 89 shared blanks are right), so a person would look for things that are not there.
+
+## 29. The measurement and the service were two different rules
+
+I read my own project like a stranger, claim by claim, and compared each sentence with the code. The headline was 85%. But the script that measured it did not have one rule that the service has: if the lines do not add up, the total goes to a person.
+With it, 83% pass. **Why did it happen?** The rule was written twice. **What I did:** one function, `blocked` in `approve.py`, decides for both, and a test checks that they agree. **Why not drop the rule from the service and keep the 85%?** It stopped 17 totals in the
+test, and all 17 were read right. But it also catches something that no reading model can see: an invoice that is itself wrong. The demo shows such a case. That is worth 1.4 points.
+
+## 30. A difference between the readers now always goes to a person
+
+The README said so, but the code only made such a value less sure. The limit for numbers was 0.50, because almost everything on known forms is right, and so seven values passed although the readers had read different things (three in the test, four in the validation
+documents). One of them was the only passed value in the test that was really wrong: a contract number with five digits instead of eight. Now a difference blocks. The same procedure as before then set the limit for numbers at 0.99.
+
+"The same" also became stricter. The benchmark's rule for comparing forgives three wrong letters in an address, and day and month swapped. That is fine for scoring a model and wrong for paying an invoice. Now all letters and digits must be equal. In these documents that costs
+nothing: no passed value ever used the tolerance.
+
+**Why not simply raise the limit?** It would have caught this one case. But a limit moves with every training, and the rule "two witnesses must agree" does not.
+
+## 31. The 1% promise failed in 42% of the divisions because of one missing label
+
+Entry 25 said that 97 documents are too few. I now looked at which divisions fail. They are exactly those that have one document among the 97: its flight dates stand on the page, but have no label, so two right readings count as wrong. With 97 documents, "at most 1%" has room for no
+mistake at all. With the three wrong labels of the test corrected, a limit can be proved in all 1,000 divisions, and 84% pass on average (81 to 87%).
+
+**Why not change the headline to the corrected labels?** Correcting only labels that are against me would be choosing the result. The headline keeps the labels as they are after the date rule of entry 3, which was written before any model and never looks at a reading. The other side was checked too: 100 random passed values that count as right were compared with the page, and all 100 are.
+**What I learned:** the labels of the documents that set the limits need to be checked by hand first. That is a day of work, and cheaper than 60 more documents.
+
+## 32. Line amounts pass when they add up
+
+No document could be finished without a person, because invoice lines had no limit. A model cannot prove its own lines. Arithmetic can: when two or more amounts add up to the total, a wrong one would need a second mistake of the same size. So these amounts pass on known forms. In the test that
+is 934 amounts in 58 documents. Three differ from the labels, and on the page the reading is right each time.
+
+- **Why at least two?** In one validation document a reader took the total for the only line. That always adds up.
+- **Why only the amount, not the whole line?** The sum says nothing about program names and dates.
+- **Why not on new forms?** There it was right 60 times of 60, with 583 amounts. But 60 is too few to promise 1% per document, and I found the rule after I had seen these documents. It is the first thing to test on new ones.
+- **What it cannot see:** a missed line of $0. One of the 58 documents has one.
+
+## 33. The random checks are now counted
+
+A random 2% of the passed values went to a person, "to notice when the approvals go wrong". But nothing counted the answers. `GET /quality` now gives the checked values, the wrong ones, and the range of true error rates that fits. It also says how slow this is: an error rate of 5%
+shows after about 400 documents, 2% after about 1,800, and to prove 1% takes about 2,000. **Why not check more than 2%?** It is a setting (`CHECKED`). I would start a new customer with 20% and go down.
+
+In the same review I fixed three small faults of the service: the same file sent twice at the same moment gave an error, so did asking for a document that is still being read, and a service without a key now says so in its log.
+
+## 34. The baseline that I should have built first
+
+Nobody had asked the simplest question: nine forms, why not templates? So I built the simple way (`scripts/17_simple_baseline.py`): look in the most similar training documents where each field stood and which words stood before it, read the same places, and
+vote. No learning. On known forms it gets 87.5% of the header fields, the layout model 93.9% and the vision model 96.4%. On new forms it gets 29.4%, 55.9% and 84.2%.
+
+**Is the layout model needed, then?** With templates as the first reader, 86% would pass by agreement (8 of 1,024 wrong), with the layout model 91% (6 of 1,091). So it is not a miracle on known forms. It stays, because it also reads whole lines, says how sure it is, and
+so works alone when no GPU is free, and because it learns a new form from 10 documents.
+
+**Why not use all three?** A third witness may let more pass or fewer errors, but it adds a part to explain and to keep running, and the errors that pass are already 0.3%.
+**What I learned:** build the simplest thing first. It tells you how much of the result is the model, and how much is that the task is easy.
+
+## 35. When the readers differ, the surer one does not decide
+
+It is tempting: let the surer reader win and more values pass. I counted on the known forms. The readers differ in 101 values. The surer one is right in 73 of them, so without a limit 28 more wrong values would pass. In 14 cases neither is right. So a person looks, always.
+
+**Is the pair worth it at all?** Among its 989 surest values, the layout model alone has 20 wrong, the vision model alone 9, both with the service's rules 3. **Why not one larger model instead?** I don't know yet whether it would do as well. It is the first question in
+`notebooks/open_questions_on_a_free_gpu.ipynb`: a model with 4 billion weights, the same 200 documents, its own limits from the same 100. **What decides:** the share of values that pass at 1%, on the same 134 documents. The number in the README stays the one of the pair, whatever comes out.
+
+## 36. A second choice of forms, and a wrong digit inside the PDF
+
+The main result rests on one choice of forms to keep away. So I kept other ones away and trained the small reader again. It reads known forms nearly as well (91.8% of the header fields against 93.9%) and the new ones better (75.7% against 55.9%, they are easier). But no limit could be proved at 1%.
+
+**Why?** Three sure values on 95 documents. One has no label. Two are contract numbers on scanned pages, where the text stored inside the PDF has one wrong digit. The small reader copies it, very sure. The vision model, which sees the page, read both right.
+
+**What I decided:** the service stays as it is. With both readers such a value goes to a person, because they differ. Without a GPU the small reader works alone, with limits that held on the first choice. **Why not switch that off?** A careful customer should do it (`null` for the limits in `limits.json`): then
+nothing passes while the GPU is away. I say it in the README instead of hiding it. **What I learned:** a second split is worth more than a tenth metric.

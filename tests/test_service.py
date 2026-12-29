@@ -33,20 +33,21 @@ def test_from_upload_to_done(client, tmp_path):
     found = send(client, a_pdf(tmp_path)).json()
     states = {(v["line"], v["field"]): v["state"] for v in found["values"]}
     assert states[None, "gross_amount"] == "approved"
-    assert states[0, "sub_amount"] == "waiting"
+    assert states[0, "sub_amount"] == "approved"  # the two amounts add up to the total
+    assert states[0, "channel"] == "waiting"
     assert found["state"] == "open"
     for value in client.get("/queue").json():
         reply = client.post(f"/values/{value['id']}", json={"text": value["text"], "person": "a"})
         assert reply.json() == {"state": "confirmed"}
     assert client.get(f"/documents/{found['id']}").json()["state"] == "done"
     assert client.get("/queue").json() == []
-    assert 'values_total{state="approved"} 9.0' in client.get("/metrics").text
+    assert 'values_total{state="approved"} 11.0' in client.get("/metrics").text
 
 
 def test_the_same_file_twice_is_one_document(client, tmp_path):
     data = a_pdf(tmp_path)
     assert send(client, data).json()["id"] == send(client, data).json()["id"]
-    assert len(client.get("/queue").json()) == 4
+    assert len(client.get("/queue").json()) == 2
 
 
 def test_sending_a_file_again_keeps_the_answers(client, tmp_path):
@@ -58,6 +59,44 @@ def test_sending_a_file_again_keeps_the_answers(client, tmp_path):
     assert again.status_code == 409
     found = {v["id"]: v for v in send(client, data).json()["values"]}
     assert found[value]["final"] == "corrected"
+
+
+def test_the_same_file_at_the_same_moment_is_read_once(tmp_path):
+    desk = Desk()
+    limits = {"numbers": 0.95, "texts": 0.95, "lines": None}
+
+    def slow(path):  # while this file is being read, the same file has arrived again and is done
+        if not desk.counts():
+            desk.add(path.stem, "a.pdf", reading_of(), limits)
+        return reading_of()
+
+    client = TestClient(create_app(slow, desk, tmp_path / "files", limits, "", 0))
+    assert send(client, a_pdf(tmp_path)).status_code == 200
+    assert sum(desk.counts().values()) == 13  # 9 header values and 2 lines with 2 values, once
+
+
+def test_a_document_that_is_still_being_read(client, tmp_path):
+    (tmp_path / "files" / "abc123.pdf").write_bytes(a_pdf(tmp_path))
+    assert client.get("/documents/abc123").status_code == 404
+
+
+def test_random_checks_show_the_real_error(tmp_path):
+    limits, desk = {"numbers": 0.95, "texts": 0.95, "lines": None}, Desk()
+    app = create_app(lambda path: reading_of(), desk, tmp_path / "files", limits, "", 1.0)
+    client = TestClient(app)
+    assert client.get("/quality").json()["error_at_most"] == 1.0  # nothing checked, nothing known
+    send(client, a_pdf(tmp_path))
+    for value in client.get("/queue").json():
+        text = "9999" if value["field"] == "contract_num" else value["text"]
+        client.post(f"/values/{value['id']}", json={"text": text, "person": "a"})
+    found = client.get("/quality").json()
+    assert (found["checked"], found["wrong"], found["broken"]) == (11, 1, False)
+    for n in range(20):
+        desk.add(str(n), "a.pdf", reading_of(), limits, 1.0)
+    for value in desk.waiting(500):
+        wrong = value["field"] == "contract_num"
+        desk.answer(value["id"], "9999" if wrong else value["text"], "a")
+    assert desk.quality()["broken"]
 
 
 def test_page_picture(client, tmp_path):

@@ -23,9 +23,15 @@ def pictures(path, pixels=PIXELS):
         pdf.close()
 
 
-def question(picture):
-    content = [{"type": "image", "image": picture}, {"type": "text", "text": PROMPT}]
-    return [{"role": "user", "content": content}]
+def question(picture, shown=()):
+    """The page and what to copy from it. `shown` are other pages with their right answers."""
+    talk = []
+    for seen, answer in [*shown, (picture, None)]:
+        content = [{"type": "image", "image": seen}, {"type": "text", "text": PROMPT}]
+        talk.append({"role": "user", "content": content})
+        if answer is not None:
+            talk.append({"role": "assistant", "content": [{"type": "text", "text": answer}]})
+    return talk
 
 
 def pieces_of(tokenizer, ids, chances):
@@ -65,10 +71,10 @@ class VisionReader:
         self.model.eval()
 
     @torch.inference_mode()
-    def write(self, pages, most=MOST):
+    def write(self, pages, most=MOST, shown=()):
         """Read a batch of page pictures. Returns [(text, pieces), ...]."""
         inputs = self.processor.apply_chat_template(
-            [question(p) for p in pages],
+            [question(p, shown) for p in pages],
             add_generation_prompt=True,
             tokenize=True,
             return_dict=True,

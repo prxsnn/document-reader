@@ -111,6 +111,37 @@ def learning() -> None:
     save(figure, "learning")
 
 
+def steps() -> None:
+    """What each part of the rule adds, on known and on new forms."""
+    table = json.loads((RESULTS / "hard_questions.json").read_text())
+    table = table["what each part of the rule adds"]
+    names = [name for name in table if name != "the service without the agreement rule"]
+    figure, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    for axis, part in zip(axes, ("known forms", "new forms"), strict=True):
+        for at, name in enumerate(names):
+            row = table[name][part]
+            wrong = row["wrong"] / row["of"] * row["pass"]
+            axis.barh(-at, row["pass"] - wrong, height=0.6, color=BLUE)
+            axis.barh(-at, wrong, left=row["pass"] - wrong, height=0.6, color=ORANGE, ec="white")
+            note = f"{row['wrong']} of {row['of']:,} wrong"
+            inside = row["pass"] > 0.7
+            axis.text(
+                0.02 if inside else row["pass"] + 0.02,
+                -at,
+                f"{row['pass']:.0%} pass, {note}",
+                va="center",
+                color="white" if inside else INK,
+            )
+        axis.set(xlim=(0, 1.1), title=part[0].upper() + part[1:])
+        axis.xaxis.set_major_formatter(PercentFormatter(1))
+        axis.grid(axis="y", visible=False)
+    axes[0].set_yticks([-at for at in range(len(names))], names)
+    axes[0].tick_params(axis="y", labelcolor=INK)
+    figure.tight_layout()
+    save(figure, "steps")
+
+
 if __name__ == "__main__":
     passing()
+    steps()
     learning()

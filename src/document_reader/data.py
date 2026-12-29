@@ -171,11 +171,11 @@ def split(folder, kind="forms", train=200, seed=0):
     """Names of the documents for training, choosing limits and testing.
 
     `forms` is our own split (scripts/01_new_forms.py) with a fourth part, `new`: forms that
-    training never saw. `unk`, `kno` and `mixed` are the benchmark's own lists.
+    training never saw. `forms2` is the same with other forms kept away. `unk`, `kno` and `mixed` are the benchmark's own lists.
     """
     folder = Path(folder)
-    if kind == "forms":
-        return json.loads((folder.parent / "forms-split.json").read_text())
+    if kind in ("forms", "forms2"):
+        return json.loads((folder.parent / f"{kind}-split.json").read_text())
     pattern = f"DeepForm-{kind}_template-train_{train}-test_*-valid_100-SD_{seed}.json"
     (path,) = (folder / "few_shot-splits").glob(pattern)
     names = json.loads(path.read_text())

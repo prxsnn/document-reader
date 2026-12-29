@@ -1,0 +1,92 @@
+{
+ "settings": {
+  "count": 9,
+  "near": 0.3,
+  "gap": 0.015
+ },
+ "documents that set the limits": {
+  "documents": 97,
+  "templates, header F1": 0.8752,
+  "layout model, header F1": 0.9541,
+  "layout model is better by": [
+   0.055,
+   0.105
+  ],
+  "templates by field": {
+   "advertiser": 0.829,
+   "agency": 0.711,
+   "contract_num": 0.99,
+   "flight_from": 0.974,
+   "flight_to": 0.984,
+   "gross_amount": 0.827,
+   "product": 0.768,
+   "tv_address": 0.798,
+   "property": 0.869
+  },
+  "numbers right": 0.933
+ },
+ "known forms": {
+  "documents": 134,
+  "templates, header F1": 0.8749,
+  "layout model, header F1": 0.9389,
+  "layout model is better by": [
+   0.042,
+   0.087
+  ],
+  "templates by field": {
+   "advertiser": 0.816,
+   "agency": 0.841,
+   "contract_num": 0.955,
+   "flight_from": 0.934,
+   "flight_to": 0.958,
+   "gross_amount": 0.835,
+   "product": 0.812,
+   "tv_address": 0.861,
+   "property": 0.837
+  },
+  "numbers right": 0.8955
+ },
+ "new forms": {
+  "documents": 181,
+  "templates, header F1": 0.2939,
+  "layout model, header F1": 0.5593,
+  "layout model is better by": [
+   0.239,
+   0.291
+  ],
+  "templates by field": {
+   "advertiser": 0.1,
+   "agency": 0.026,
+   "contract_num": 0.139,
+   "flight_from": 0.217,
+   "flight_to": 0.849,
+   "gross_amount": 0.699,
+   "product": 0.219,
+   "tv_address": 0.126,
+   "property": 0.135
+  },
+  "numbers right": 0.3273
+ },
+ "passes when both write the same": {
+  "known forms, templates and vision model": {
+   "pass": 0.8562,
+   "wrong": 8,
+   "of": 1024
+  },
+  "known forms, layout model and vision model": {
+   "pass": 0.9122,
+   "wrong": 6,
+   "of": 1091
+  },
+  "new forms, no guard, templates and vision model": {
+   "pass": 0.2452,
+   "wrong": 42,
+   "of": 393
+  },
+  "new forms, no guard, layout model and vision model": {
+   "pass": 0.5034,
+   "wrong": 50,
+   "of": 807
+  }
+ }
+}

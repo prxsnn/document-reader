@@ -1,6 +1,6 @@
 """Teach the reader the words that PDFs contain, besides the scanner's words it already knows.
 
-    python scripts/10_learn_pdf_words.py <model folder> <new model folder> [rounds]
+    python scripts/10_learn_pdf_words.py <model folder> <new model folder> [rounds] [forms2]
 
 Every document is seen twice in a round: with the scanner's words and with the PDF's words.
 """
@@ -20,11 +20,12 @@ from document_reader.pdf_labels import on_pdf_words
 from document_reader.small import SmallReader, save
 
 old, out = sys.argv[1], Path(sys.argv[2])
-rounds = int(sys.argv[3]) if len(sys.argv) > 3 else 3
+rounds = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 3
 BATCH, RATE = 8, 5e-5
 torch.manual_seed(0)
 documents = load("data/ad-buy-form")
-scanned = [documents[n] for n in split("data/ad-buy-form", "forms")["train"]]
+kind = "forms2" if "forms2" in sys.argv else "forms"
+scanned = [documents[n] for n in split("data/ad-buy-form", kind)["train"]]
 printed = [d for d in map(on_pdf_words, scanned) if d]
 reader = SmallReader(old)
 model, tokenizer = reader.model, reader.tokenizer

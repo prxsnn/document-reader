@@ -5,6 +5,9 @@
     python scripts/11_pdf_words.py vision <model folder>    the vision model alone, same documents
     python scripts/11_pdf_words.py both <model folder>      both readers, with their own limits
 
+`forms2` at the end takes the second choice of forms (scripts/01) and pages-after-2.jsonl. Any other name at
+the end, such as `after-4b`, takes the pages of another vision model, and leaves the service's limits alone.
+
 A promise holds only for the kind of input it was measured on. So `compare` sets the guard and
 the limits again on words from the PDF, and writes them to the model folder for the service.
 """
@@ -28,8 +31,11 @@ from document_reader.score import f1
 from document_reader.small import SmallReader
 from document_reader.together import combine
 
+kind = sys.argv.pop() if sys.argv[-1] == "forms2" else "forms"
 step, folder = sys.argv[1], Path(sys.argv[2])
-documents, names = load("data/ad-buy-form"), split("data/ad-buy-form", "forms")
+other = sys.argv[3] if step in ("vision", "both") and len(sys.argv) > 3 else ""
+documents, names = load("data/ad-buy-form"), split("data/ad-buy-form", kind)
+SEEN = Path(f"results/pages-{other or ('after' if kind == 'forms' else 'after-2')}.jsonl")
 
 
 def kept(part):
@@ -84,12 +90,14 @@ def passing(found, forms, limits):
 def with_vision(parts, alone):
     """The same documents, read by the vision model too, joined as the service joins them."""
     pages = {}
-    for row in map(json.loads, Path("results/pages-after.jsonl").open()):
+    for row in map(json.loads, SEEN.open()):
         pages.setdefault(row["document"], {})[row["page"]] = row
     joined = {}
     for part, found in parts.items():
         joined[part] = {}
         for n, (document, small) in found.items():
+            if len(pages.get(n, ())) < len(document.pages):
+                continue  # another vision model may have read fewer documents
             rows = sorted(pages[n].items())
             seen = join_pages([read_page(r["text"], r["pieces"], k) for k, r in rows])
             joined[part][n] = document, seen if alone else combine(small, seen, document.pages)
@@ -131,14 +139,24 @@ def compare():
         result[f"{allowed:.0%} allowed"] = {"limits": limits}
         for part, found in parts.items():
             result[f"{allowed:.0%} allowed"][part] = passing(found, forms, limits)
+    name = "_".join(
+        [folder.name, *([step] if step != "compare" else []), *([other] if other else [])]
+    )
+    path = Path(f"results/pdf_words_{name}.json")
+    before = json.loads(path.read_text()) if path.exists() else {}
     for part, found in parts.items():
-        scanner = pickle.loads(Path(f"results/small-move-forms-200-0-{part}.pkl").read_bytes())
+        scanned = Path(f"results/small-move-forms-200-0-{part}.pkl")
+        if scanned.exists() and kind == "forms":
+            scanner = pickle.loads(scanned.read_bytes())
+            with_scanner = score({n: scanner[n] for n in found}, documents)
+        else:  # these readings of script 03 are large and not kept; their score does not change
+            with_scanner = before.get(part, {}).get("words from the scanner")
         truth = {n: document for n, (document, _) in found.items()}
         result[part] = {
             "documents": len(names[part]),
             "with text in the PDF": len(found),
             "known": sum(forms.knows(document.pages[0]) for document in truth.values()),
-            "words from the scanner": score({n: scanner[n] for n in found}, documents),
+            "words from the scanner": with_scanner,
             "words from the PDF": score({n: reading for n, (_, reading) in found.items()}, truth),
             "pictures": pictures(part, found),
             "not judged": sum(
@@ -151,10 +169,9 @@ def compare():
     if step == "compare":
         forms.save(folder / "forms.json")
         (folder / "limits.json").write_text(limits)
-    elif step == "both":  # another reader needs other limits
+    elif step == "both" and not other:  # another reader needs other limits
         (folder / "limits-with-vision.json").write_text(limits)
-    name = folder.name if step == "compare" else f"{folder.name}_{step}"
-    Path(f"results/pdf_words_{name}.json").write_text(json.dumps(result, indent=1))
+    path.write_text(json.dumps(result, indent=1))
     for part in parts:
         print(part, result[part])
         for allowed in ("1% allowed", "2% allowed", "5% allowed"):

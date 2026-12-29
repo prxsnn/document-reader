@@ -8,7 +8,15 @@ import numpy as np
 import pypdfium2 as pdfium
 import pytest
 
-from document_reader.approve import choose_limit, decide, upper_bound
+from document_reader.approve import (
+    amounts_proved,
+    blocked,
+    cases,
+    choose_limit,
+    decide,
+    lower_bound,
+    upper_bound,
+)
 from document_reader.data import Document, make_page, whole_dates, whole_label
 from document_reader.desk import AlreadyAnswered, Desk
 from document_reader.engine import Engine
@@ -237,6 +245,11 @@ def test_upper_bound():
     assert upper_bound(5, 5) == 1
 
 
+def test_lower_bound():
+    assert lower_bound(0, 50) == 0
+    assert lower_bound(3, 60) > 0.01 > lower_bound(1, 60)
+
+
 def test_limit_keeps_the_promise():
     rng = np.random.default_rng(0)
     broken = 0
@@ -265,18 +278,54 @@ def test_desk_sends_unsure_values_to_a_person():
     desk = Desk()
     desk.add("1", "a.pdf", reading_of(sure=0.5), {"numbers": 0.9, "texts": 0.9, "lines": 0.9})
     waiting = desk.waiting()
-    assert {w["field"] for w in waiting} == {"gross_amount", "channel", "sub_amount"}
+    # The amounts of the two lines pass without being sure, because they add up to the total.
+    assert {w["field"] for w in waiting} == {"gross_amount", "channel"}
     for value in waiting:
         desk.answer(value["id"], value["text"] if value["field"] != "channel" else "B", "asha")
     assert desk.document("1")["state"] == "done"
     assert desk.counts()["corrected"] == 2
-    assert sorted(right for *_, right in desk.seen()) == [
-        False,
-        False,
-        True,
-        True,
-        True,
-    ]
+    assert sorted(right for *_, right in desk.seen()) == [False, False, True]
+
+
+def test_line_amounts_pass_when_they_add_up():
+    def passed(reading):
+        limits = {"numbers": 0.9, "texts": 0.9, "lines": None}
+        return {field for line, field, *_, why in decide(reading, limits) if line == 0 and not why}
+
+    assert passed(reading_of()) == {"sub_amount"}
+    assert passed(reading_of(total="$31.00")) == set()
+    assert passed(replace(reading_of(), known=False)) == set()
+    # A reader that takes the total for the only line adds up too, and proves nothing.
+    alone = reading_of(total="$10.00")
+    alone.items.pop()
+    assert not amounts_proved(alone)
+    assert passed(alone) == set()
+
+
+def test_values_pass_only_when_both_readers_agree():
+    document = small_document()
+    small = read(document.pages, perfect_scores(document, 0.99))
+    other = read(document.pages, perfect_scores(document, 0.4))
+    other.header["advertiser"].text = "Past Forward"
+    both = combine(small, other, document.pages)
+    assert both.header["advertiser"].sure > 0.5  # one reader is still quite sure
+    assert blocked(both, "advertiser") == "readers differ"
+    limits = {"numbers": 0.1, "texts": 0.1, "lines": None}
+    why = {field: why for line, field, *_, why in decide(both, limits) if line is None}
+    assert why["advertiser"] == "readers differ"
+    # The measurement follows the same rule as the service.
+    assert {c.field: c.sure for c in cases(document, both)}["advertiser"] == 0
+
+
+@pytest.mark.parametrize(
+    "field, a, b",
+    [("flight_from", "06/08/20", "08/06/20"), ("tv_address", "PO Box 4197", "PO Box 4107")],
+)
+def test_almost_the_same_is_not_agreement(field, a, b):
+    assert same(field, a, b)  # the benchmark forgives this
+    first, second = reading_of(), reading_of()
+    first.header[field], second.header[field] = Value(a, 0.99), Value(b, 0.99)
+    assert not combine(first, second, small_document().pages).header[field].agreed
 
 
 def test_desk_does_not_trust_lines_that_do_not_add_up():
@@ -297,7 +346,21 @@ def test_every_waiting_value_has_a_reason():
     assert why["1", "advertiser"] == "not sure enough"
     assert why["1", "channel"] == "always checked"
     assert ("1", "gross_amount") not in why
+    # The station is blank in this reading. That has its own reason, see the test after this one.
+    assert why.pop(("2", "property")) == "not found"
     assert {reason for (name, _), reason in why.items() if name == "2"} == {"new form"}
+
+
+def test_a_blank_station_on_a_new_form_comes_first():
+    desk, new, limits = Desk(), replace(reading_of(), known=False), {"numbers": 0.9, "texts": 0.9}
+    new.header["property"] = Value("", 0.99)
+    desk.add("1", "a.pdf", new, limits)
+    first = desk.waiting()[0]
+    assert (first["field"], first["why"], first["sure"]) == ("property", "not found", 0.0)
+    known = reading_of()
+    known.header["property"] = Value("", 0.99)
+    desk.add("2", "b.pdf", known, limits)
+    assert "property" not in {w["field"] for w in desk.waiting() if w["document"] == "2"}
 
 
 def test_the_first_person_who_answers_wins():

@@ -43,10 +43,13 @@ def _both(name, first, second):
     """One value from two. Agreement helps, a difference sends it to a person."""
     if same_value(name, first.text, second.text):
         sure = 1 - (1 - first.sure) * (1 - second.sure)
-        return Value(first.text, sure, first.page, first.box, first.others, first.place)
+        # The benchmark forgives a swapped day and month, or three letters of an address. Passing does not.
+        agreed = _letters(first.text) == _letters(second.text)
+        return Value(first.text, sure, first.page, first.box, first.others, first.place, agreed)
     best, other = (first, second) if first.sure >= second.sure else (second, first)
     others = [(other.text, other.sure), *best.others]
-    return Value(best.text, best.sure * (1 - other.sure), best.page, best.box, others, best.place)
+    sure = best.sure * (1 - other.sure)
+    return Value(best.text, sure, best.page, best.box, others, best.place, agreed=False)
 
 
 def same_value(name, a, b):

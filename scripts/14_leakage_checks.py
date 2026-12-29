@@ -1,4 +1,4 @@
-"""Can the results be trusted? What test documents share with the others, and how much of "4 of 1,011 wrong" is luck.
+"""Can the results be trusted? What test documents share with the others, and how much of the result is luck.
 
     python scripts/11_pdf_words.py read models/small-pdf <train|valid|test|new>   (first, about 1 minute each)
     python scripts/14_leakage_checks.py models/small-pdf
@@ -22,7 +22,7 @@ import numpy as np
 from sklearn.feature_extraction.text import CountVectorizer
 
 from document_reader import approve
-from document_reader.approve import choose_limit, upper_bound
+from document_reader.approve import choose_limit, sums_agree, upper_bound
 from document_reader.data import load, split
 from document_reader.fields import GROUP, HEADER
 from document_reader.layout import KnownForms, form_words
@@ -33,6 +33,13 @@ from document_reader.score import right_header
 from document_reader.together import combine
 
 folder = Path(sys.argv[1])
+# The three passed test values that differ from the labels. On the page all three are right: two dates have no
+# label, and one label stops in the middle of an address (looked up by hand, see docs/EVALUATION.md).
+LABEL_WRONG = {
+    ("81697b3f", "flight_from"),
+    ("81697b3f", "flight_to"),
+    ("fefc1fe0", "tv_address"),
+}
 ALIKE = 0.6  # share of word 4-grams in common from which two documents count as almost the same
 documents, names = load("data/ad-buy-form"), split("data/ad-buy-form", "forms")
 out: dict = {}
@@ -66,7 +73,7 @@ def decisions(found: dict, vision: dict | None, forms: KnownForms) -> list[dict]
     rows = []
     for name, (document, small) in found.items():
         reading = combine(small, vision[name], document.pages) if vision else small
-        known = forms.knows(document.pages[0])
+        known, sums = forms.knows(document.pages[0]), sums_agree(reading)
         for field in HEADER:
             value = reading.header[field]
             if scanner_missed(document, field, value):
@@ -74,7 +81,9 @@ def decisions(found: dict, vision: dict | None, forms: KnownForms) -> list[dict]
             rows.append(
                 {
                     "document": name, "field": field, "group": GROUP[field], "known": known,
-                    "sure": value.sure, "possible": approve.plausible(field, value.text),
+                    # The other fixed rules: both readers agree, and the lines add up to the total.
+                    "sure": value.sure if value.agreed and (field != "gross_amount" or sums is not False) else 0.0,
+                    "possible": approve.plausible(field, value.text),
                     "right": right_header(document, field, value.text),
                 }
             )  # fmt: skip
@@ -206,8 +215,13 @@ by_document: dict = {}
 for row in pool:
     by_document.setdefault(row["document"], []).append(row)
 held, size = sorted(by_document), len({r["document"] for r in both["valid"]})
+mended = {
+    n: [{**r, "right": r["right"] or (n[:8], r["field"]) in LABEL_WRONG} for r in its]
+    for n, its in by_document.items()
+}
 divisions = {}
-for count in (size, 130, 160, 200):
+runs = [(count, by_document, "") for count in (size, 130, 160, 200)]
+for count, by_document, note in [*runs, (size, mended, ", three wrong labels corrected")]:
     rng, shares, passed, wrong = np.random.default_rng(1), [], 0, 0
     proved = {"numbers": 0, "texts": 0}
     for _ in range(1000):
@@ -221,12 +235,12 @@ for count in (size, 130, 160, 200):
         for group in proved:
             proved[group] += its[group] is not None
     low, middle, high = np.percentile(shares, [2.5, 50, 97.5]).round(4).tolist()
-    divisions[count] = {
+    divisions[f"{count}{note}"] = {
         "share that passes": round(float(np.mean(shares)), 4), "middle": middle, "range": [low, high],
         "wrong among them": round(wrong / passed, 4),
         "divisions in which a limit could be proved": {g: n / 1000 for g, n in proved.items()},
     }  # fmt: skip
-    print(count, "documents for the limits:", divisions[count], flush=True)
+    print(count, "documents for the limits" + note, divisions[f"{count}{note}"], flush=True)
 out["1,000 other divisions, by the number of documents that set the limits"] = divisions
 
 # 6. Forms that differ a little: errors by the likeness to the nearest training form, without the guard

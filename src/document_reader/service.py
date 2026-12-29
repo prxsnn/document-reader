@@ -78,7 +78,10 @@ def create_app(reader, desk, files, limits, key="", checked=0.02):
     @app.get("/documents/{name}", dependencies=guard)
     def show(name: str):
         path_of(name)
-        return desk.document(name)
+        try:
+            return desk.document(name)
+        except KeyError:
+            raise HTTPException(404, "this document is still being read") from None
 
     @app.get("/documents/{name}/pages/{number}.png", dependencies=guard)
     def picture(name: str, number: int):
@@ -107,6 +110,11 @@ def create_app(reader, desk, files, limits, key="", checked=0.02):
             raise HTTPException(409, "somebody else has answered this value") from None
         values.labels(state).inc()
         return {"state": state}
+
+    @app.get("/quality", dependencies=guard)
+    def quality():
+        """Is the promise kept? Measured on the approved values that a person checks at random."""
+        return desk.quality()
 
     @app.get("/health")
     def health():

@@ -166,6 +166,13 @@ def drawn(path, decided):
     return shots
 
 
+def what_happens(reason, amount_passes):
+    """One entry for a whole line, whose amount can pass alone."""
+    if not reason:
+        return "✅ passes"
+    return f"✅ amount, 👤 the rest: {reason}" if amount_passes else f"👤 {reason}"
+
+
 def look(path):
     if not path:
         return "Choose a PDF first.", [], [], []
@@ -189,11 +196,12 @@ def look(path):
         f"Known form: {'yes' if reading.known else '**no**'}. Lines add up to the total: {add_up}.\n\n"
         f"Read in {time.perf_counter() - start:.1f} seconds by {reading.readers}."
     )
-    reasons = {line: why for line, *_, why in decided}
+    reasons = {line: why for line, *_, why in decided if why}
+    proved = {line for line, field, *_, why in decided if field == "sub_amount" and not why}
     lines = [
         [
             *(i.values[f].text if f in i.values else "" for f in ITEM),
-            f"👤 {reasons[n]}" if reasons[n] else "✅ passes",
+            what_happens(reasons.get(n), n in proved),
             f"{i.sure:.2f}",
         ]
         for n, i in enumerate(reading.items)

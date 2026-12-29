@@ -2,26 +2,26 @@
  "least": 0.5707104030477707,
  "1% allowed": {
   "limits": {
-   "numbers": 0.21958771001648758,
+   "numbers": 0.4999306856034509,
    "texts": null,
    "lines": null
   },
   "valid": {
    "numbers, no guard": {
     "cases": 382,
-    "approved": 0.9817,
-    "passed": 375,
+    "approved": 0.9686,
+    "passed": 370,
     "wrong": 0,
     "error": 0.0,
-    "error_at_most": 0.008
+    "error_at_most": 0.0081
    },
    "numbers, guard": {
     "cases": 362,
-    "approved": 0.9398,
-    "passed": 359,
+    "approved": 0.9293,
+    "passed": 355,
     "wrong": 0,
     "error": 0.0,
-    "error_at_most": 0.0083
+    "error_at_most": 0.0084
    },
    "texts, no guard": {
     "cases": 485,
@@ -59,19 +59,19 @@
   "test": {
    "numbers, no guard": {
     "cases": 526,
-    "approved": 0.9544,
-    "passed": 502,
-    "wrong": 5,
-    "error": 0.01,
-    "error_at_most": 0.0208
+    "approved": 0.9373,
+    "passed": 493,
+    "wrong": 4,
+    "error": 0.0081,
+    "error_at_most": 0.0185
    },
    "numbers, guard": {
     "cases": 496,
-    "approved": 0.9163,
-    "passed": 482,
+    "approved": 0.9011,
+    "passed": 474,
     "wrong": 3,
-    "error": 0.0062,
-    "error_at_most": 0.016
+    "error": 0.0063,
+    "error_at_most": 0.0163
    },
    "texts, no guard": {
     "cases": 670,
@@ -109,19 +109,19 @@
   "new": {
    "numbers, no guard": {
     "cases": 696,
-    "approved": 0.7989,
-    "passed": 556,
-    "wrong": 112,
-    "error": 0.2014,
-    "error_at_most": 0.2315
+    "approved": 0.7299,
+    "passed": 508,
+    "wrong": 97,
+    "error": 0.1909,
+    "error_at_most": 0.2219
    },
    "numbers, guard": {
     "cases": 4,
-    "approved": 0.0057,
-    "passed": 4,
-    "wrong": 1,
-    "error": 0.25,
-    "error_at_most": 0.7514
+    "approved": 0.0043,
+    "passed": 3,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 0.6316
    },
    "texts, no guard": {
     "cases": 901,
@@ -166,19 +166,19 @@
   "valid": {
    "numbers, no guard": {
     "cases": 382,
-    "approved": 0.9921,
-    "passed": 379,
+    "approved": 0.9817,
+    "passed": 375,
     "wrong": 3,
-    "error": 0.0079,
-    "error_at_most": 0.0203
+    "error": 0.008,
+    "error_at_most": 0.0205
    },
    "numbers, guard": {
     "cases": 362,
-    "approved": 0.945,
-    "passed": 361,
+    "approved": 0.9346,
+    "passed": 357,
     "wrong": 2,
-    "error": 0.0055,
-    "error_at_most": 0.0173
+    "error": 0.0056,
+    "error_at_most": 0.0175
    },
    "texts, no guard": {
     "cases": 485,
@@ -216,19 +216,19 @@
   "test": {
    "numbers, no guard": {
     "cases": 526,
-    "approved": 0.9639,
-    "passed": 507,
-    "wrong": 5,
-    "error": 0.0099,
-    "error_at_most": 0.0206
+    "approved": 0.9468,
+    "passed": 498,
+    "wrong": 4,
+    "error": 0.008,
+    "error_at_most": 0.0183
    },
    "numbers, guard": {
     "cases": 496,
-    "approved": 0.9221,
-    "passed": 485,
+    "approved": 0.9068,
+    "passed": 477,
     "wrong": 3,
-    "error": 0.0062,
-    "error_at_most": 0.0159
+    "error": 0.0063,
+    "error_at_most": 0.0162
    },
    "texts, no guard": {
     "cases": 670,
@@ -266,11 +266,11 @@
   "new": {
    "numbers, no guard": {
     "cases": 696,
-    "approved": 0.8161,
-    "passed": 568,
-    "wrong": 113,
-    "error": 0.1989,
-    "error_at_most": 0.2285
+    "approved": 0.7917,
+    "passed": 551,
+    "wrong": 111,
+    "error": 0.2015,
+    "error_at_most": 0.2316
    },
    "numbers, guard": {
     "cases": 4,
@@ -323,19 +323,19 @@
   "valid": {
    "numbers, no guard": {
     "cases": 382,
-    "approved": 0.9921,
-    "passed": 379,
+    "approved": 0.9817,
+    "passed": 375,
     "wrong": 3,
-    "error": 0.0079,
-    "error_at_most": 0.0203
+    "error": 0.008,
+    "error_at_most": 0.0205
    },
    "numbers, guard": {
     "cases": 362,
-    "approved": 0.945,
-    "passed": 361,
+    "approved": 0.9346,
+    "passed": 357,
     "wrong": 2,
-    "error": 0.0055,
-    "error_at_most": 0.0173
+    "error": 0.0056,
+    "error_at_most": 0.0175
    },
    "texts, no guard": {
     "cases": 485,
@@ -373,19 +373,19 @@
   "test": {
    "numbers, no guard": {
     "cases": 526,
-    "approved": 0.9639,
-    "passed": 507,
-    "wrong": 5,
-    "error": 0.0099,
-    "error_at_most": 0.0206
+    "approved": 0.9468,
+    "passed": 498,
+    "wrong": 4,
+    "error": 0.008,
+    "error_at_most": 0.0183
    },
    "numbers, guard": {
     "cases": 496,
-    "approved": 0.9221,
-    "passed": 485,
+    "approved": 0.9068,
+    "passed": 477,
     "wrong": 3,
-    "error": 0.0062,
-    "error_at_most": 0.0159
+    "error": 0.0063,
+    "error_at_most": 0.0162
    },
    "texts, no guard": {
     "cases": 670,
@@ -423,11 +423,11 @@
   "new": {
    "numbers, no guard": {
     "cases": 696,
-    "approved": 0.8161,
-    "passed": 568,
-    "wrong": 113,
-    "error": 0.1989,
-    "error_at_most": 0.2285
+    "approved": 0.7917,
+    "passed": 551,
+    "wrong": 111,
+    "error": 0.2015,
+    "error_at_most": 0.2316
    },
    "numbers, guard": {
     "cases": 4,
@@ -485,6 +485,7 @@
    "line_item": 0.7361,
    "micro": 0.8114
   },
+  "pictures": null,
   "not judged": 6
  },
  "test": {
@@ -501,6 +502,7 @@
    "line_item": 0.7574,
    "micro": 0.8232
   },
+  "pictures": null,
   "not judged": 10
  },
  "new": {
@@ -517,6 +519,7 @@
    "line_item": 0.0633,
    "micro": 0.2244
   },
+  "pictures": null,
   "not judged": 32
  }
 }

@@ -3,6 +3,8 @@
 Writes results/forms.json (the form group of every document, and how many of the
 benchmark's own "unseen" documents share a form with training) and
 data/forms-split.json with train, valid, test (known forms) and new (new forms).
+data/forms2-split.json is the same with other large forms kept away, to see how much of a
+result depends on the choice of the forms.
 """
 
 import json
@@ -34,17 +36,22 @@ print(
 
 # Every third of the ten largest groups, and all the small ones, are kept away from training.
 large = [g for g in range(len(sizes)) if sizes[g] >= 30]
-new = set(large[2::3]) | {g for g in range(len(sizes)) if sizes[g] < 10}
-rest = [n for n in names if form[n] not in new]
-np.random.default_rng(0).shuffle(rest)
-parts = {
-    "train": rest[:200],
-    "valid": rest[200:300],
-    "test": rest[300:],
-    "new": [n for n in names if form[n] in new],
-}
-print({k: len(v) for k, v in parts.items()}, "groups kept away:", sorted(new))
-with open("data/forms-split.json", "w") as file:
-    json.dump(parts, file)
+small = {g for g in range(len(sizes)) if sizes[g] < 10}
+kept_away = {}
+for title, first in (("forms", 2), ("forms2", 1)):
+    new = set(large[first::3]) | small
+    kept_away[title] = sorted(new)
+    rest = [n for n in names if form[n] not in new]
+    np.random.default_rng(0).shuffle(rest)
+    parts = {
+        "train": rest[:200],
+        "valid": rest[200:300],
+        "test": rest[300:],
+        "new": [n for n in names if form[n] in new],
+    }
+    print(title, {k: len(v) for k, v in parts.items()}, "groups kept away:", sorted(new))
+    with open(f"data/{title}-split.json", "w") as file:
+        json.dump(parts, file)
 with open("results/forms.json", "w") as file:
-    json.dump({"form": form, "kept_away": sorted(new), "benchmark_shared": shared}, file)
+    result = {"form": form, "kept_away": kept_away["forms"], "benchmark_shared": shared}
+    json.dump({**result, "kept_away_second": kept_away["forms2"]}, file)

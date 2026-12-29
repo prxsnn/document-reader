@@ -266,8 +266,8 @@ One reader sees words and places, the other sees the picture. They make differen
 Three more checks that no model can talk its way around:
 
 1. **Is it printed?** A value from the vision model must be found among the words of the page. This catches invented values.
-2. **Do the lines add up?** If not, the total and all lines go to a person.
-3. **Look anyway.** 2% of the approved values go to a person at random. Without that, nobody would notice when the approvals start to go wrong.
+2. **Do the lines add up?** If not, the total and all lines go to a person. If two or more amounts do add up, they pass: think of a shopping receipt.
+3. **Look anyway.** 2% of the approved values go to a person at random, and `GET /quality` counts how many were wrong. Without that, nobody would notice when the approvals start to go wrong.
 
 **Curious: why is number 3 worth the work?**
 If people see only the doubtful values, you learn nothing about the ones that pass. The random 2% measures the real error rate, week after week.
@@ -278,7 +278,10 @@ for sorting, and the limit comes from labelled documents.
 
 **Curious: which reader may pass more values, the better one?**
 Guess first. The vision model is better, 96% against 94% on known forms and 84% against 56% on new ones. Alone it may pass **nothing**, because a few of its mistakes are very sure. The weaker
-one passes 40%. Both together pass 85%, with 4 of 1,011 wrong. Look at the chart at the top of the README and explain it in your own words.
+one passes 40%. Both together pass 83%, and 3 of 989 differ from the labels. Look at the chart at the top of the README and explain it in your own words.
+
+**Curious: "if they differ, a person looks". Was that always true?**
+No. This sentence stood here from the start, but the code only made such a value less sure, and seven still passed. Read entries 29 and 30 in `DECISIONS.md`, then find the line in `together.py` that fixes it.
 
 ---
 
@@ -293,4 +296,4 @@ Do these without help. They are what an interviewer will test.
    - Take away the row position in `places_of`. Which gets worse, header or lines?
    - Calculate the promise with 50 documents instead of 100. Can it still be made at 1%?
 4. **Correct 30 documents** by hand in the demo and compare with the labels. How many labels do you disagree with? This part must be yours.
-5. **Break it.** Make an invoice that passes with a wrong amount. Write down how you did it.
+5. **Break it.** Make an invoice that passes with a wrong amount. Write down how you did it. (A start: what can the sum not see?)

@@ -106,6 +106,8 @@ for name, title in (("small", "small"), ("small-move", "small, moved pages")):
         readers[title] = small = found
 for path in sorted(Path("results").glob("pages-*.jsonl")):
     name = path.stem.removeprefix("pages-")
+    if name.endswith("-2"):  # the second choice of forms, for script 11
+        continue
     readers[f"vision, {name}"] = vision_readings(name)
 if readers.keys() >= {"small", "vision, after"}:
     vision = readers["vision, after"]

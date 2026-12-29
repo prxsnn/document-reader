@@ -16,6 +16,7 @@ class Value:
     box: tuple = ()
     others: list = field(default_factory=list)  # (text, sure) of the other candidates
     place: int = 0  # where it starts in the document's text
+    agreed: bool = True  # False when a second reader read something else
 
 
 @dataclass

@@ -1,0 +1,313 @@
+{
+ "limits, from the validation documents": {
+  "numbers": 0.9939931091067743,
+  "texts": 0.9910931825526548
+ },
+ "known forms": {
+  "values": 1196,
+  "right": 0.9632,
+  "calibration error": {
+   "same width": 0.0362,
+   "same size": 0.0326
+  },
+  "by how sure": [
+   {
+    "values": 24,
+    "sure": 0.018,
+    "right": 0.583
+   },
+   {
+    "values": 4,
+    "sure": 0.159,
+    "right": 0.0
+   },
+   {
+    "values": 12,
+    "sure": 0.253,
+    "right": 0.667
+   },
+   {
+    "values": 15,
+    "sure": 0.34,
+    "right": 0.733
+   },
+   {
+    "values": 16,
+    "sure": 0.475,
+    "right": 0.75
+   },
+   {
+    "values": 22,
+    "sure": 0.521,
+    "right": 0.818
+   },
+   {
+    "values": 12,
+    "sure": 0.625,
+    "right": 0.75
+   },
+   {
+    "values": 10,
+    "sure": 0.745,
+    "right": 0.6
+   },
+   {
+    "values": 11,
+    "sure": 0.851,
+    "right": 0.818
+   },
+   {
+    "values": 1070,
+    "sure": 0.999,
+    "right": 0.995
+   }
+  ],
+  "points": {
+   "50% pass": {
+    "wrong": 1,
+    "of": 598,
+    "share": 0.0017
+   },
+   "60% pass": {
+    "wrong": 1,
+    "of": 718,
+    "share": 0.0014
+   },
+   "70% pass": {
+    "wrong": 2,
+    "of": 837,
+    "share": 0.0024
+   },
+   "80% pass": {
+    "wrong": 2,
+    "of": 957,
+    "share": 0.0021
+   },
+   "85% pass": {
+    "wrong": 2,
+    "of": 1017,
+    "share": 0.002
+   },
+   "90% pass": {
+    "wrong": 6,
+    "of": 1076,
+    "share": 0.0056
+   },
+   "95% pass": {
+    "wrong": 21,
+    "of": 1136,
+    "share": 0.0185
+   },
+   "100% pass": {
+    "wrong": 44,
+    "of": 1196,
+    "share": 0.0368
+   }
+  },
+  "area under the curve": 0.0029,
+  "area of a perfect order": 0.0007,
+  "area without any order": 0.0368,
+  "chance that a right value is surer than a wrong one (ROC-AUC)": 0.9474,
+  "with the limits in use, known or not": {
+   "pass": 0.8612,
+   "wrong": 3,
+   "of": 1030
+  }
+ },
+ "new forms": {
+  "values": 1603,
+  "right": 0.7904,
+  "calibration error": {
+   "same width": 0.1755,
+   "same size": 0.1743
+  },
+  "by how sure": [
+   {
+    "values": 205,
+    "sure": 0.01,
+    "right": 0.702
+   },
+   {
+    "values": 64,
+    "sure": 0.149,
+    "right": 0.656
+   },
+   {
+    "values": 102,
+    "sure": 0.256,
+    "right": 0.52
+   },
+   {
+    "values": 126,
+    "sure": 0.349,
+    "right": 0.484
+   },
+   {
+    "values": 90,
+    "sure": 0.452,
+    "right": 0.533
+   },
+   {
+    "values": 69,
+    "sure": 0.545,
+    "right": 0.623
+   },
+   {
+    "values": 64,
+    "sure": 0.646,
+    "right": 0.797
+   },
+   {
+    "values": 32,
+    "sure": 0.749,
+    "right": 0.75
+   },
+   {
+    "values": 38,
+    "sure": 0.855,
+    "right": 0.868
+   },
+   {
+    "values": 813,
+    "sure": 0.994,
+    "right": 0.945
+   }
+  ],
+  "points": {
+   "50% pass": {
+    "wrong": 44,
+    "of": 802,
+    "share": 0.0549
+   },
+   "60% pass": {
+    "wrong": 73,
+    "of": 962,
+    "share": 0.0759
+   },
+   "70% pass": {
+    "wrong": 152,
+    "of": 1122,
+    "share": 0.1355
+   },
+   "80% pass": {
+    "wrong": 227,
+    "of": 1282,
+    "share": 0.1771
+   },
+   "85% pass": {
+    "wrong": 267,
+    "of": 1363,
+    "share": 0.1959
+   },
+   "90% pass": {
+    "wrong": 294,
+    "of": 1443,
+    "share": 0.2037
+   },
+   "95% pass": {
+    "wrong": 316,
+    "of": 1523,
+    "share": 0.2075
+   },
+   "100% pass": {
+    "wrong": 336,
+    "of": 1603,
+    "share": 0.2096
+   }
+  },
+  "area under the curve": 0.0788,
+  "area of a perfect order": 0.0238,
+  "area without any order": 0.2096,
+  "chance that a right value is surer than a wrong one (ROC-AUC)": 0.7653,
+  "with the limits in use, known or not": {
+   "pass": 0.3812,
+   "wrong": 21,
+   "of": 611
+  }
+ },
+ "check, as published": [
+  0.8269,
+  3,
+  989
+ ],
+ "rule for blanks: as it is": {
+  "known forms": {
+   "over 90% sure": 1070,
+   "wrong among them": 5,
+   "of these, both readers found nothing": 0,
+   "pass": 0.8269,
+   "wrong that pass": 3,
+   "calibration error": 0.0362,
+   "ROC-AUC": 0.9474
+  },
+  "new forms": {
+   "over 90% sure": 813,
+   "wrong among them": 45,
+   "of these, both readers found nothing": 30,
+   "pass": 0.3812,
+   "wrong that pass": 21,
+   "calibration error": 0.1755,
+   "ROC-AUC": 0.7653
+  }
+ },
+ "rule for blanks: a blank TV station goes to a person": {
+  "known forms": {
+   "over 90% sure": 1064,
+   "wrong among them": 5,
+   "of these, both readers found nothing": 0,
+   "pass": 0.8236,
+   "wrong that pass": 3,
+   "calibration error": 0.0417,
+   "ROC-AUC": 0.9439
+  },
+  "new forms": {
+   "over 90% sure": 788,
+   "wrong among them": 22,
+   "of these, both readers found nothing": 7,
+   "pass": 0.3768,
+   "wrong that pass": 16,
+   "calibration error": 0.1801,
+   "ROC-AUC": 0.827
+  }
+ },
+ "rule for blanks: every shared blank gets the lower sureness": {
+  "known forms": {
+   "over 90% sure": 1065,
+   "wrong among them": 5,
+   "of these, both readers found nothing": 0,
+   "pass": 0.8102,
+   "wrong that pass": 3,
+   "calibration error": 0.0358,
+   "ROC-AUC": 0.9443
+  },
+  "new forms": {
+   "over 90% sure": 731,
+   "wrong among them": 20,
+   "of these, both readers found nothing": 5,
+   "pass": 0.3506,
+   "wrong that pass": 12,
+   "calibration error": 0.1608,
+   "ROC-AUC": 0.7736
+  }
+ },
+ "rule for blanks: every agreement gets the lower sureness": {
+  "known forms": {
+   "over 90% sure": 986,
+   "wrong among them": 3,
+   "of these, both readers found nothing": 0,
+   "pass": 0.7918,
+   "wrong that pass": 3,
+   "calibration error": 0.0744,
+   "ROC-AUC": 0.9208
+  },
+  "new forms": {
+   "over 90% sure": 483,
+   "wrong among them": 14,
+   "of these, both readers found nothing": 5,
+   "pass": 0.3069,
+   "wrong that pass": 19,
+   "calibration error": 0.2258,
+   "ROC-AUC": 0.7224
+  }
+ }
+}

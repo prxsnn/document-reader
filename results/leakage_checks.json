@@ -84,57 +84,57 @@
  "as published": {
   "documents": 134,
   "values": 1196,
-  "passed": 1011,
-  "wrong": 4,
-  "share": 0.8453,
+  "passed": 989,
+  "wrong": 3,
+  "share": 0.8269,
   "share range": [
-   0.803,
-   0.8842
+   0.7843,
+   0.8673
   ],
-  "error": 0.004,
+  "error": 0.003,
   "error range, documents drawn again": [
    0.0,
-   0.0097
+   0.0083
   ],
-  "error at most, if values were independent": 0.009,
-  "documents with a wrong value that passed": 3,
-  "such documents at most": 0.0568
+  "error at most, if values were independent": 0.0078,
+  "documents with a wrong value that passed": 2,
+  "such documents at most": 0.0462
  },
  "without documents that share a contract or most of their text": {
   "documents": 107,
   "values": 955,
-  "passed": 797,
-  "wrong": 4,
-  "share": 0.8346,
+  "passed": 778,
+  "wrong": 3,
+  "share": 0.8147,
   "share range": [
-   0.7859,
-   0.8796
+   0.765,
+   0.8606
   ],
-  "error": 0.005,
+  "error": 0.0039,
   "error range, documents drawn again": [
    0.0,
-   0.0117
+   0.0103
   ],
-  "error at most, if values were independent": 0.0114,
-  "documents with a wrong value that passed": 3,
-  "such documents at most": 0.0709
+  "error at most, if values were independent": 0.0099,
+  "documents with a wrong value that passed": 2,
+  "such documents at most": 0.0577
  },
  "names and addresses that stood in training": {
   "documents": 118,
   "values": 297,
-  "passed": 248,
+  "passed": 247,
   "wrong": 0,
-  "share": 0.835,
+  "share": 0.8316,
   "share range": [
-   0.7782,
-   0.886
+   0.774,
+   0.8832
   ],
   "error": 0.0,
   "error range, documents drawn again": [
    0.0,
    0.0
   ],
-  "error at most, if values were independent": 0.012,
+  "error at most, if values were independent": 0.0121,
   "documents with a wrong value that passed": 0,
   "such documents at most": 0.0251,
   "read right": 0.9663
@@ -162,50 +162,50 @@
  "without the rule for missing and impossible values": {
   "documents": 134,
   "values": 1196,
-  "passed": 1012,
-  "wrong": 4,
-  "share": 0.8462,
+  "passed": 990,
+  "wrong": 3,
+  "share": 0.8278,
   "share range": [
-   0.8039,
-   0.8848
+   0.7848,
+   0.8681
   ],
-  "error": 0.004,
+  "error": 0.003,
   "error range, documents drawn again": [
    0.0,
-   0.0097
+   0.0083
   ],
-  "error at most, if values were independent": 0.009,
-  "documents with a wrong value that passed": 3,
-  "such documents at most": 0.0568
+  "error at most, if values were independent": 0.0078,
+  "documents with a wrong value that passed": 2,
+  "such documents at most": 0.0462
  },
  "the same limits on all documents that no model was trained on, numbers": {
   "documents": 231,
   "values": 908,
-  "passed": 847,
-  "wrong": 3,
-  "share": 0.9328,
+  "passed": 812,
+  "wrong": 2,
+  "share": 0.8943,
   "share range": [
-   0.9013,
-   0.9617
+   0.8617,
+   0.9243
   ],
-  "error": 0.0035,
+  "error": 0.0025,
   "error range, documents drawn again": [
    0.0,
-   0.0095
+   0.0076
   ],
-  "error at most, if values were independent": 0.0091,
-  "documents with a wrong value that passed": 2,
-  "such documents at most": 0.027
+  "error at most, if values were independent": 0.0077,
+  "documents with a wrong value that passed": 1,
+  "such documents at most": 0.0204
  },
  "the same limits on all documents that no model was trained on, texts": {
   "documents": 231,
   "values": 1155,
-  "passed": 907,
+  "passed": 904,
   "wrong": 1,
-  "share": 0.7853,
+  "share": 0.7827,
   "share range": [
-   0.7489,
-   0.8208
+   0.7472,
+   0.8182
   ],
   "error": 0.0011,
   "error range, documents drawn again": [
@@ -218,52 +218,65 @@
  },
  "1,000 other divisions, by the number of documents that set the limits": {
   "97": {
-   "share that passes": 0.6711,
-   "middle": 0.8242,
+   "share that passes": 0.6601,
+   "middle": 0.806,
    "range": [
-    0.4135,
-    0.8771
+    0.4122,
+    0.8611
    ],
-   "wrong among them": 0.0034,
+   "wrong among them": 0.003,
    "divisions in which a limit could be proved": {
     "numbers": 0.575,
     "texts": 1.0
    }
   },
   "130": {
-   "share that passes": 0.7511,
-   "middle": 0.7297,
+   "share that passes": 0.6697,
+   "middle": 0.6939,
    "range": [
-    0.4421,
-    0.8848
+    0.4286,
+    0.866
    ],
-   "wrong among them": 0.0036,
+   "wrong among them": 0.0037,
    "divisions in which a limit could be proved": {
-    "numbers": 0.914,
+    "numbers": 0.66,
     "texts": 1.0
    }
   },
   "160": {
-   "share that passes": 0.7614,
-   "middle": 0.7323,
+   "share that passes": 0.745,
+   "middle": 0.7172,
    "range": [
-    0.6704,
-    0.8954
+    0.6556,
+    0.8733
    ],
-   "wrong among them": 0.0039,
+   "wrong among them": 0.0036,
    "divisions in which a limit could be proved": {
     "numbers": 1.0,
     "texts": 1.0
    }
   },
   "200": {
-   "share that passes": 0.8005,
-   "middle": 0.7957,
+   "share that passes": 0.7305,
+   "middle": 0.7204,
    "range": [
-    0.7236,
-    0.914
+    0.6344,
+    0.8917
    ],
-   "wrong among them": 0.0042,
+   "wrong among them": 0.0044,
+   "divisions in which a limit could be proved": {
+    "numbers": 1.0,
+    "texts": 1.0
+   }
+  },
+  "97, three wrong labels corrected": {
+   "share that passes": 0.8375,
+   "middle": 0.8369,
+   "range": [
+    0.8074,
+    0.8748
+   ],
+   "wrong among them": 0.0012,
    "divisions in which a limit could be proved": {
     "numbers": 1.0,
     "texts": 1.0
@@ -274,76 +287,76 @@
   "0.00 to 0.30": {
    "documents": 157,
    "values": 1387,
-   "passed": 557,
-   "wrong": 14,
-   "share": 0.4016,
+   "passed": 466,
+   "wrong": 13,
+   "share": 0.336,
    "share range": [
-    0.372,
-    0.4319
+    0.3061,
+    0.3663
    ],
-   "error": 0.0251,
+   "error": 0.0279,
    "error range, documents drawn again": [
-    0.0129,
-    0.039
+    0.0137,
+    0.0444
    ],
-   "error at most, if values were independent": 0.039,
-   "documents with a wrong value that passed": 13,
-   "such documents at most": 0.1284
+   "error at most, if values were independent": 0.044,
+   "documents with a wrong value that passed": 12,
+   "such documents at most": 0.1209
   },
   "0.30 to 0.57": {
    "documents": 31,
    "values": 277,
-   "passed": 188,
-   "wrong": 9,
-   "share": 0.6787,
+   "passed": 182,
+   "wrong": 8,
+   "share": 0.657,
    "share range": [
-    0.5891,
-    0.769
+    0.5596,
+    0.7563
    ],
-   "error": 0.0479,
+   "error": 0.044,
    "error range, documents drawn again": [
-    0.0155,
-    0.0914
+    0.0108,
+    0.0881
    ],
-   "error at most, if values were independent": 0.0821,
-   "documents with a wrong value that passed": 6,
-   "such documents at most": 0.3467
+   "error at most, if values were independent": 0.0779,
+   "documents with a wrong value that passed": 5,
+   "such documents at most": 0.3096
   },
   "0.57 to 0.65": {
    "documents": 20,
    "values": 178,
-   "passed": 143,
-   "wrong": 1,
-   "share": 0.8034,
+   "passed": 138,
+   "wrong": 0,
+   "share": 0.7753,
    "share range": [
-    0.7222,
-    0.8778
+    0.6839,
+    0.8611
    ],
-   "error": 0.007,
+   "error": 0.0,
    "error range, documents drawn again": [
     0.0,
-    0.0226
+    0.0
    ],
-   "error at most, if values were independent": 0.0327,
-   "documents with a wrong value that passed": 1,
-   "such documents at most": 0.2161
+   "error at most, if values were independent": 0.0215,
+   "documents with a wrong value that passed": 0,
+   "such documents at most": 0.1391
   },
   "0.65 to 1.00": {
    "documents": 107,
    "values": 957,
-   "passed": 872,
+   "passed": 855,
    "wrong": 3,
-   "share": 0.9112,
+   "share": 0.8934,
    "share range": [
-    0.8876,
-    0.9328
+    0.8676,
+    0.9178
    ],
-   "error": 0.0034,
+   "error": 0.0035,
    "error range, documents drawn again": [
     0.0,
-    0.0092
+    0.0093
    ],
-   "error at most, if values were independent": 0.0089,
+   "error at most, if values were independent": 0.009,
    "documents with a wrong value that passed": 2,
    "such documents at most": 0.0577
   }
@@ -351,46 +364,46 @@
  "layout model alone, limits from other documents": {
   "documents": 134,
   "values": 1196,
-  "passed": 482,
+  "passed": 474,
   "wrong": 3,
-  "share": 0.403,
+  "share": 0.3963,
   "share range": [
-   0.3834,
-   0.4203
+   0.3765,
+   0.4149
   ],
-  "error": 0.0062,
+  "error": 0.0063,
   "error range, documents drawn again": [
    0.0,
-   0.0168
+   0.0171
   ],
-  "error at most, if values were independent": 0.016,
+  "error at most, if values were independent": 0.0163,
   "documents with a wrong value that passed": 2,
   "such documents at most": 0.0462,
   "limits": {
-   "numbers": 0.21958771001648758,
+   "numbers": 0.4999306856034509,
    "texts": null
   }
  },
  "layout model alone, limits from its own training documents": {
   "documents": 134,
   "values": 1196,
-  "passed": 282,
+  "passed": 277,
   "wrong": 0,
-  "share": 0.2358,
+  "share": 0.2316,
   "share range": [
-   0.2062,
-   0.2642
+   0.2018,
+   0.2605
   ],
   "error": 0.0,
   "error range, documents drawn again": [
    0.0,
    0.0
   ],
-  "error at most, if values were independent": 0.0106,
+  "error at most, if values were independent": 0.0108,
   "documents with a wrong value that passed": 0,
   "such documents at most": 0.0221,
   "limits": {
-   "numbers": 0.998939435819954,
+   "numbers": 0.9989170313225054,
    "texts": null
   }
  }

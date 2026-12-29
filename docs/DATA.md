@@ -22,8 +22,17 @@ python scripts/01_new_forms.py     # groups the forms and makes the harder test
 | `11_pdf_words.py vision models/small-pdf` (then `both`) | The same for the vision model, and for both. Writes `limits-with-vision.json` | 1 minute |
 | `12_figures.py` | Charts | seconds |
 | `13_saved_examples.py` | The vision model reads the made-up examples once, for visitors without GPU time | 5 minutes on a CPU |
+| `14_leakage_checks.py models/small-pdf` | Do the results hold without shared documents, for new names, and with other documents for the limits? | a few minutes |
+| `15_more_metrics.py models/small-pdf` | Calibration, how good the order is, and the rules for blanks | 1 minute |
+| `16_hard_questions.py models/small-pdf` | What each part of the rule adds, whole documents, line amounts, forms | 1 minute |
+| `17_simple_baseline.py models/small-pdf` | Templates without learning, for comparison | 1 minute |
 
-With a GPU, scripts 05 and 06 run in [`notebooks/train_on_colab.ipynb`](../notebooks/train_on_colab.ipynb).
+With a GPU, scripts 05 and 06 run in [`notebooks/train_on_colab.ipynb`](../notebooks/train_on_colab.ipynb). A second notebook,
+[`open_questions_on_a_free_gpu.ipynb`](../notebooks/open_questions_on_a_free_gpu.ipynb), trains a larger model to compare it with the
+pair, tries an even larger one without training, and trains once more with other forms kept away.
+
+Scripts 14 to 17 need the readings of script 11 (for `train` too) and `results/pages-after.jsonl`. These hold text of the benchmark's documents, so they stay on
+your computer. For the second choice of forms, add `forms2` at the end of scripts 10 and 11.
 
 The benchmark's scoring files for script 04 are in
 [google-research/vrdu](https://github.com/google-research/google-research/tree/master/vrdu). Script 08 also wants the folder `registration-form` of the

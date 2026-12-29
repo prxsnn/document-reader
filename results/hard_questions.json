@@ -1,0 +1,470 @@
+{
+ "what each part of the rule adds": {
+  "everything passes": {
+   "documents that set the limits": {
+    "pass": 1.0,
+    "wrong": 26,
+    "of": 867
+   },
+   "known forms": {
+    "pass": 1.0,
+    "wrong": 44,
+    "of": 1196
+   },
+   "new forms": {
+    "pass": 1.0,
+    "wrong": 336,
+    "of": 1603
+   }
+  },
+  "both readers agree": {
+   "documents that set the limits": {
+    "pass": 0.9389,
+    "wrong": 3,
+    "of": 814
+   },
+   "known forms": {
+    "pass": 0.9156,
+    "wrong": 9,
+    "of": 1095
+   },
+   "new forms": {
+    "pass": 0.5427,
+    "wrong": 65,
+    "of": 870
+   }
+  },
+  "+ possible value": {
+   "documents that set the limits": {
+    "pass": 0.9389,
+    "wrong": 3,
+    "of": 814
+   },
+   "known forms": {
+    "pass": 0.9122,
+    "wrong": 6,
+    "of": 1091
+   },
+   "new forms": {
+    "pass": 0.5034,
+    "wrong": 50,
+    "of": 807
+   }
+  },
+  "+ known form": {
+   "documents that set the limits": {
+    "pass": 0.8962,
+    "wrong": 2,
+    "of": 777
+   },
+   "known forms": {
+    "pass": 0.8737,
+    "wrong": 6,
+    "of": 1045
+   },
+   "new forms": {
+    "pass": 0.0031,
+    "wrong": 0,
+    "of": 5
+   }
+  },
+  "+ sure enough": {
+   "documents that set the limits": {
+    "pass": 0.8524,
+    "wrong": 0,
+    "of": 739
+   },
+   "known forms": {
+    "pass": 0.8411,
+    "wrong": 3,
+    "of": 1006
+   },
+   "new forms": {
+    "pass": 0.0025,
+    "wrong": 0,
+    "of": 4
+   }
+  },
+  "+ total fits the lines (the service)": {
+   "documents that set the limits": {
+    "pass": 0.8385,
+    "wrong": 0,
+    "of": 727
+   },
+   "known forms": {
+    "pass": 0.8269,
+    "wrong": 3,
+    "of": 989
+   },
+   "new forms": {
+    "pass": 0.0025,
+    "wrong": 0,
+    "of": 4
+   }
+  },
+  "the service without the agreement rule": {
+   "documents that set the limits": {
+    "pass": 0.8408,
+    "wrong": 0,
+    "of": 729
+   },
+   "known forms": {
+    "pass": 0.8278,
+    "wrong": 3,
+    "of": 990
+   },
+   "new forms": {
+    "pass": 0.0025,
+    "wrong": 0,
+    "of": 4
+   }
+  }
+ },
+ "by field, known forms": {
+  "advertiser": {
+   "values": 134,
+   "pass": 103,
+   "of these blank": 0,
+   "differ from the label": 0
+  },
+  "agency": {
+   "values": 134,
+   "pass": 123,
+   "of these blank": 94,
+   "differ from the label": 0
+  },
+  "contract_num": {
+   "values": 134,
+   "pass": 121,
+   "of these blank": 0,
+   "differ from the label": 0
+  },
+  "flight_from": {
+   "values": 129,
+   "pass": 118,
+   "of these blank": 0,
+   "differ from the label": 1
+  },
+  "flight_to": {
+   "values": 129,
+   "pass": 118,
+   "of these blank": 0,
+   "differ from the label": 1
+  },
+  "gross_amount": {
+   "values": 134,
+   "pass": 108,
+   "of these blank": 0,
+   "differ from the label": 0
+  },
+  "product": {
+   "values": 134,
+   "pass": 110,
+   "of these blank": 0,
+   "differ from the label": 0
+  },
+  "tv_address": {
+   "values": 134,
+   "pass": 97,
+   "of these blank": 0,
+   "differ from the label": 1
+  },
+  "property": {
+   "values": 134,
+   "pass": 91,
+   "of these blank": 3,
+   "differ from the label": 0
+  }
+ },
+ "the total alone, all documents of known forms": {
+  "pass": 187,
+  "wrong": 0,
+  "really wrong at most": 0.0159
+ },
+ "without blanks, known forms": {
+  "values": 1073,
+  "pass": 0.8313
+ },
+ "labels exactly as published, dates not joined, known forms": {
+  "differ from the label": 41,
+  "of these, the label is a date cut in half": 38
+ },
+ "why values wait, known forms": {
+  "passes": 989,
+  "not sure enough": 39,
+  "readers differ": 79,
+  "lines do not add up": 17,
+  "new form": 69,
+  "not found": 3
+ },
+ "whole documents and line amounts": {
+  "documents that set the limits": {
+   "documents": 97,
+   "every header value passes": 40,
+   "contract number, dates and total pass": 78,
+   "the same, and all line amounts are proved": 41,
+   "nothing left for a person": 0,
+   "documents with amounts in the lines": 60,
+   "line amounts read": 1014,
+   "documents whose amounts add up": 42,
+   "line amounts in them": 683,
+   "of these not in the labels": 5,
+   "total right there": 42,
+   "labels add up there too": 41,
+   "all header values read right": 75
+  },
+  "known forms": {
+   "documents": 134,
+   "every header value passes": 55,
+   "contract number, dates and total pass": 102,
+   "the same, and all line amounts are proved": 56,
+   "nothing left for a person": 0,
+   "documents with amounts in the lines": 83,
+   "line amounts read": 1284,
+   "documents whose amounts add up": 58,
+   "line amounts in them": 934,
+   "of these not in the labels": 3,
+   "total right there": 58,
+   "labels add up there too": 55,
+   "all header values read right": 102
+  },
+  "new forms": {
+   "documents": 181,
+   "every header value passes": 0,
+   "contract number, dates and total pass": 0,
+   "the same, and all line amounts are proved": 0,
+   "nothing left for a person": 0,
+   "documents with amounts in the lines": 156,
+   "line amounts read": 2124,
+   "documents whose amounts add up": 60,
+   "line amounts in them": 583,
+   "of these not in the labels": 6,
+   "total right there": 60,
+   "labels add up there too": 56,
+   "all header values read right": 25
+  }
+ },
+ "left out because the label is missing, known forms": {
+  "values": 10,
+  "of these pass": 8,
+  "worst case, all of them wrong": 0.011
+ },
+ "forms": {
+  "different forms": {
+   "train": 9,
+   "valid": 9,
+   "test": 9,
+   "new": 27
+  },
+  "documents of the largest": {
+   "train": [
+    52,
+    41,
+    38,
+    25
+   ],
+   "valid": [
+    23,
+    21,
+    13,
+    12
+   ],
+   "test": [
+    32,
+    25,
+    24,
+    22
+   ],
+   "new": [
+    86,
+    51,
+    7,
+    6
+   ]
+  },
+  "vision model, header F1 on new forms": {
+   "form 2": [
+    0.91,
+    82
+   ],
+   "form 5": [
+    0.6927,
+    48
+   ],
+   "all other forms": [
+    0.8507,
+    51
+   ],
+   "their number": 18,
+   "mean over forms, each form counts once": 0.7768
+  }
+ },
+ "the model before training: format or ability?": {
+  "known forms, fine-tuned, strict": {
+   "documents": 40,
+   "header": 0.95,
+   "whole lines": 0.7101,
+   "line amounts": 0.9303,
+   "line start dates": 0.8425
+  },
+  "known forms, fine-tuned, patient": {
+   "documents": 40,
+   "header": 0.95,
+   "whole lines": 0.6441,
+   "line amounts": 0.9303,
+   "line start dates": 0.8417
+  },
+  "known forms, as published, strict": {
+   "documents": 40,
+   "header": 0.6579,
+   "whole lines": 0.0,
+   "line amounts": 0.1418,
+   "line start dates": 0.1425
+  },
+  "known forms, as published, patient": {
+   "documents": 40,
+   "header": 0.6725,
+   "whole lines": 0.0029,
+   "line amounts": 0.5328,
+   "line start dates": 0.6947,
+   "header, how far behind the fine-tuned one": [
+    0.234,
+    0.318
+   ]
+  },
+  "new forms, fine-tuned, strict": {
+   "documents": 40,
+   "header": 0.8127,
+   "whole lines": 0.2064,
+   "line amounts": 0.8723,
+   "line start dates": 0.7825
+  },
+  "new forms, fine-tuned, patient": {
+   "documents": 40,
+   "header": 0.8127,
+   "whole lines": 0.1157,
+   "line amounts": 0.8386,
+   "line start dates": 0.7441
+  },
+  "new forms, as published, strict": {
+   "documents": 40,
+   "header": 0.6408,
+   "whole lines": 0.0247,
+   "line amounts": 0.1875,
+   "line start dates": 0.2033
+  },
+  "new forms, as published, patient": {
+   "documents": 40,
+   "header": 0.6408,
+   "whole lines": 0.0171,
+   "line amounts": 0.6876,
+   "line start dates": 0.7076,
+   "header, how far behind the fine-tuned one": [
+    0.13,
+    0.22
+   ]
+  }
+ },
+ "random checks": {
+  "values that pass per document": 7.4,
+  "clean checks that prove the promise": 299,
+  "documents for that": 2000,
+  "to notice that more than 1% are wrong": {
+   "2% really wrong": {
+    "checks, middle of 1,000 runs": 260,
+    "documents": 1800
+   },
+   "5% really wrong": {
+    "checks, middle of 1,000 runs": 60,
+    "documents": 400
+   },
+   "10% really wrong": {
+    "checks, middle of 1,000 runs": 20,
+    "documents": 100
+   }
+  }
+ },
+ "the same number of values, the surest ones of each reader, known forms": {
+  "values": 989,
+  "wrong": {
+   "layout model": 20,
+   "vision model": 9,
+   "both, as in the service": 3
+  }
+ },
+ "where the readers differ": {
+  "known forms": {
+   "values": 101,
+   "layout model right": 39,
+   "vision model right": 68,
+   "the surer one right": 73,
+   "neither right": 14
+  },
+  "new forms": {
+   "values": 733,
+   "layout model right": 57,
+   "vision model right": 534,
+   "the surer one right": 477,
+   "neither right": 149
+  }
+ },
+ "what the training taught": {
+  "known forms": {
+   "documents": 40,
+   "as published": {
+    "right": 225,
+    "invented, not on the page": 36,
+    "other text": 99,
+    "names and addresses that never stood in training": {
+     "of": 75,
+     "right": 52
+    }
+   },
+   "fine-tuned": {
+    "right": 338,
+    "other text": 10,
+    "missed": 10,
+    "invented, not on the page": 2,
+    "names and addresses that never stood in training": {
+     "of": 75,
+     "right": 63
+    }
+   },
+   "documents read better, worse": [
+    40,
+    0
+   ]
+  },
+  "new forms": {
+   "documents": 40,
+   "as published": {
+    "missed": 36,
+    "right": 210,
+    "other text": 63,
+    "invented, not on the page": 51,
+    "names and addresses that never stood in training": {
+     "of": 139,
+     "right": 62
+    }
+   },
+   "fine-tuned": {
+    "right": 284,
+    "invented, not on the page": 17,
+    "other text": 30,
+    "missed": 29,
+    "names and addresses that never stood in training": {
+     "of": 139,
+     "right": 89
+    }
+   },
+   "documents read better, worse": [
+    36,
+    3
+   ]
+  }
+ },
+ "contract numbers in the PDF's own text": {
+  "documents with a contract number": 589,
+  "not like that in the PDF's own text": 13
+ }
+}

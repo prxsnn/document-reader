@@ -6,7 +6,7 @@ import threading
 import time
 import zlib
 
-from .approve import decide, sums_agree
+from .approve import decide, lower_bound, sums_agree, upper_bound
 from .fields import same
 
 TABLES = """
@@ -39,10 +39,12 @@ class Desk:
         would notice when the approvals go wrong.
         """
         with self.lock, self.db:
-            self.db.execute(
-                "INSERT INTO documents VALUES (?, ?, ?, ?, ?, 'open')",
+            new = self.db.execute(
+                "INSERT OR IGNORE INTO documents VALUES (?, ?, ?, ?, ?, 'open')",
                 (key, name, reading.known, time.time(), sums_agree(reading)),
             )
+            if not new.rowcount:
+                return  # the same file was sent twice at the same moment: the first reading stays
             for n, (line, field, value, sure, why) in enumerate(decide(reading, limits)):
                 draw = zlib.crc32(f"{key} {n}".encode()) / 2**32
                 if not why and draw < checked:
@@ -103,6 +105,23 @@ class Desk:
         return [
             (r["field"], r["sure"], r["text"] == r["final"] or _agree(r["field"], r)) for r in rows
         ]
+
+    def quality(self, allowed=0.01):
+        """How often the approvals are wrong, from the random checks that a person has answered.
+
+        `broken` is True when so many were wrong that bad luck cannot explain it (95%).
+        """
+        rows = self.db.execute(
+            "SELECT field, text, final FROM decisions WHERE why = 'random check' AND at > 0"
+        ).fetchall()
+        wrong = sum(r["text"] != r["final"] and not _agree(r["field"], r) for r in rows)
+        return {
+            "checked": len(rows),
+            "wrong": wrong,
+            "error_at_least": lower_bound(wrong, len(rows)),
+            "error_at_most": upper_bound(wrong, len(rows)),
+            "broken": lower_bound(wrong, len(rows)) > allowed,
+        }
 
     def counts(self):
         rows = self.db.execute("SELECT state, COUNT(*) FROM decisions GROUP BY state")
