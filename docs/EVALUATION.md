@@ -1,6 +1,6 @@
 # How this project was evaluated
 
-Read this before an interview. Every number comes from `results/`. The checks here come from `scripts/14_leakage_checks.py`, `15_more_metrics.py` and `16_hard_questions.py`.
+Read this before an interview. Every number comes from `results/`. The checks here come from `scripts/14_leakage_checks.py`, `15_more_metrics.py`, `16_hard_questions.py` and `18_free_gpu_answers.py`.
 
 ## The picture to keep in mind
 
@@ -21,6 +21,7 @@ flowchart LR
 > limits, 140 with known forms to test, and 201 with forms the training never saw. On the known forms, 83% of the header values pass and 3 of 989 differ from the labels.
 > Then I attacked my own result. I divided the documents 1,000 other ways, and in 42% of them the 1% promise could not be proved. I looked for the reason and found one document whose
 > dates had no label, although they stand on the page. So I checked the passed values that differ from the labels, and 100 random ones that don't, on the original pages. All were right.
+> Last, I trained both models again with other forms kept away. They read about as well, but there the 1% could not be proved. So the reading holds, and the proof needs more documents than I had.
 
 ## 1. Preparing the data
 
@@ -78,7 +79,7 @@ chosen on it, and none of the three rules has a number that could be tuned. Stil
 - **By document, not only by value.** Values of one document are not independent. With documents drawn again, 78 to 87% pass, and 0 to 0.8% of them are wrong. 2 of 134 documents have a passed value that differs from
   the label, which fits up to 4.6% of all documents.
 
-**Compared with:** the layout model alone (40% pass), the vision model alone (none), "both agree" without any limit (see section 5), the model before training, and published models on the benchmark's own test.
+**Compared with:** the layout model alone (40% pass), the vision model alone (40%), one of twice the size alone (40%), "both agree" without any limit (see section 5), the model before training, and published models on the benchmark's own test.
 
 ### Would another metric tell another story?
 
@@ -132,7 +133,26 @@ Let each reader choose its 989 surest values, as many as the service passes on k
 
 **Could the surer reader decide when they differ?** On known forms they differ in 101 values. The surer one is right in 73, so without a limit 28 more wrong values would pass. In 14 cases neither is right. That is why a person always looks.
 
-**What this does not show:** whether one *larger* model would do as well as the pair. The notebook in section 8 trains one with 4 billion weights for that.
+### Would one larger model do as well?
+
+I trained Qwen3-VL with **4 billion** weights on the same 200 documents, with the same script, and gave it its own limits from the same documents. Before the run I wrote down what decides: the share of values that pass at 1%.
+
+| Known forms, 1,196 values | Pass at 1% | Wrong among them | Pass at 2% | Wrong among them |
+| --- | ---: | ---: | ---: | ---: |
+| Layout model alone | 39.6% | 3 of 474 | 39.9% | 3 of 477 |
+| Vision model alone, 2 billion | 39.9% | 3 of 477 | 56.9% | 3 of 680 |
+| Vision model alone, 4 billion | 40.1% | 2 of 480 | 60.8% | 5 of 727 |
+| **Layout model and 2 billion** | **82.7%** | **3 of 989** | 85.8% | 6 of 1,026 |
+| Layout model and 4 billion | 82.3% | 3 of 984 | 86.7% | 7 of 1,037 |
+
+- **Every single reader stops at the same place.** Its numbers can pass, its names cannot. For names, each has a sure mistake that nobody contradicts.
+- **Twice the size reads hardly better.** Header F1 96.4% for both, whole lines 84.3 against 81.9%. On 40 documents of new forms 82.5 against 81.3%. A training step took more than twice as long.
+- **How sure is this?** For the 4 billion it hangs on **one value**: a station that the page prints once alone and once with its city. The label has it alone. If the longer name counts as right, the larger model alone passes 81.2%, with 9 of 971 wrong. So it then passes as much
+  as the pair, with three times as many mistakes. In 1,000 other divisions of the documents (labels corrected, see section 6), the larger model could prove a limit for names in 6%, the pair in all.
+- **An even cheaper second witness?** "The value must be among the words of the PDF" is a rule without any model. It stops invented values, but not a wrong choice: with it the vision models still pass 39 to 40%.
+
+**A mistake of mine that this run uncovered.** The README said that the vision model alone may pass *nothing*. That was wrong. Values that the labels cannot judge are left out, and for that a reader must say where on the page it read them. The vision model cannot, so
+six dates without a label counted as its mistakes and not as mistakes of the pair. Now the same values are left out for every reader. The result of the pair did not change.
 
 ### Which fields pass?
 
@@ -190,6 +210,8 @@ So these amounts pass without any sureness.
 | **The measurement was not the service** | One function decides for both | 85% became 83%. See below |
 | **Values passed although the readers differed** | A difference always goes to a person | The only value that was really wrong is stopped now |
 | **With other forms kept away, the small reader alone proves nothing** | Trained it again on a second split and looked at its surest mistakes | Two scanned pages carry a wrong digit in the PDF's own text. Only a reader that sees the picture can notice. See below |
+| **There the pair cannot prove 1% either** | Trained both again and looked up every blocking value on its page | Not fixed. Too few documents, and labels that are missing or cut. See below |
+| **One reader alone was judged more strictly than the pair** | The same values are left out for every reader | The vision model alone passes 40%, not nothing |
 | **In 42% of other divisions nothing could be proved** | Looked for the cause: one document without labels | With three labels corrected it is 0%, and 84% pass on average. See below |
 
 **The measurement was not the service.** My first headline was 85%, with 4 of 1,011 wrong. When I went through the code again like a stranger, I found two gaps. The script that measured did not have the rule "if the lines do not add up, the total goes
@@ -208,8 +230,28 @@ same procedure set the limit for numbers at 0.99.
 That is the most useful bad news of the project. Three sure values on 95 documents broke the proof. One has no label. The other two are contract numbers on scanned pages: the page shows a 3, but the text inside the PDF says 9. An old program had read the scan wrongly and
 stored it. A reader of words cannot notice, however good it is. The vision model read both pages right. In 13 of 589 documents the contract number in the PDF's own text is not the one of the label.
 
-**So:** the promise for the small reader alone (used when there is no GPU) held on the first choice and not on the second. And it is the clearest reason for two readers: one of them must look at the picture. For the pair, the second choice is still open, because the vision model needs a GPU to be
-trained again (section 8).
+**So:** the promise for the small reader alone (used when there is no GPU) held on the first choice and not on the second. And it is the clearest reason for two readers: one of them must look at the picture.
+
+**Then the vision model too, and the pair.** The rule from before the run: the headline stays the first choice, and this result stands next to it, whatever it says.
+
+| Both readers | First choice (the headline) | Second choice |
+| --- | ---: | ---: |
+| Vision model, header F1, known and new forms | 96.4% and 84.2% | 96.0% and 85.9% |
+| Both, header F1, known and new forms | 96.3% and 81.1% | 94.2% and 85.1% |
+| **Pass at 1%** | **82.7%, 3 of 989 differ** | **nothing, no limit could be proved** |
+| Pass at 5% | 85.8%, 6 of 1,026 differ | 84.2%, 10 of 685 differ (1.5%) |
+
+So the models read about as well, and the share that could pass is about the same. But more of it differs, and the proof fails. I looked up every value that blocks it:
+
+- **Numbers: it was impossible from the start.** 1% needs 299 values without a mistake. Only 281 numbers could pass at all, because 15 of the 90 documents are a form that prints an invoice period but no campaign dates, and a missing date always goes to a person. On top, one contract number that
+  both read right has no label.
+- **Names: three of the surest 299 count as wrong.** Two addresses whose label stops before the city, and one product without a label. The readings are right on the page.
+- **The 10 that differ at 5%:** six have no label and are right on the page. Four are not right: an agency that both readers were sure is missing although it is printed, two stations they did not find, and one agency with a code behind it.
+
+**Would better labels save it?** Only partly. With the labels corrected that I looked up, names can be proved and 39% pass at 1% (2 of 318 not right). For numbers it takes more documents: with 130 instead of 90 and the labels corrected, a limit for
+numbers could be proved in all of 1,000 divisions. For names only in 27%, so there the readers of this second training are really not good enough for 1%.
+
+**What I take from it:** 100 documents to set the limits are at the edge. The first choice was on the good side of it, the second was not. The next version gets 150 to 200, with every label checked by hand before anything else.
 
 **One document without labels.** I drew 97 other documents from the 231 and set the limits again, 1,000 times.
 
@@ -277,7 +319,17 @@ belongs, a different number of columns. So I scored both models again with a pat
 | New forms, as published, read with patience | 64.1% | 69% | 1.7% |
 | **New forms, fine-tuned** | **81.3%** | **87%** | **20.6%** |
 
-So about half of the gain on line amounts is only the format. The gain on header fields is real: patience changes it by 1.5 points, training by 29. I did not try examples in the prompt, which could close a part of this gap without training.
+So about half of the gain on line amounts is only the format. The gain on header fields is real: patience changes it by 1.5 points, training by 29.
+
+**Would examples in the question do it too?** I showed the untrained model two training pages with their right answers before each page. The run on the free GPU stopped shortly before the end, so this table has the 32 of 40 known documents that were finished.
+
+| Header fields / whole lines, F1 | Known forms (32) | New forms (40) |
+| --- | ---: | ---: |
+| As published | 65.7% / 0% | 64.1% / 2.5% |
+| Two examples shown | 69.7% / 10.5% | 64.8% / 4.0% |
+| Fine-tuned | 93.8% / 70.9% | 81.3% / 20.6% |
+
+So examples teach a little of the format and almost nothing about the fields. Two is few, and a larger model may use them better. I could not test that: with two example pages, the model with 8 billion weights did not fit into the 16 GB of the free GPU, not even in 4 bits.
 
 **Did it learn to read, or the forms by heart?** The 40 documents with new forms can tell. 36 of them are read better after training, 3 worse. Names and addresses that never stood in a training document: 62 of 139 right before, 89 after. What changed most is that the
 model stopped inventing values that are not on the page: 36 before and 2 after on the known forms (30 of the 36 were an agency), 51 and 17 on the new ones. So it learned what the fields mean. It did learn known forms better than new ones, by 29 points against 17.
@@ -299,17 +351,15 @@ GPU it can still pass 40%), and on new forms. I made this comparison late. It sh
 
 - Nothing about other documents than TV ad invoices and contracts in English.
 - During the training of the vision model I only watched the training loss. The best number of rounds was not searched, and neither were rank, rate or picture size.
-- With the second choice of forms, only the small reader was tested. Alone, it could not keep the promise there.
-- One training run per model for the main result, and one choice of the forms to keep away. The benchmark's test has three (64.6, 63.5 and 65.4).
+- **That 1% can be proved with other forms kept away.** The second training could not (section 6). The 83% belongs to the first choice.
+- Two choices of the forms to keep away, with one training each. The benchmark's test has three (64.6, 63.5 and 65.4).
 - The 231 documents include the 97 that set the limits, so 3 of 1,716 is a confirmation, not a fresh test.
 - The rules of section 6 were written after a look at the test.
 - Whole invoice lines have no limit. Too many of their labels are missing or wrong to prove one. Only their amounts can pass.
-- No larger model was tested on the same documents.
+- Nothing about models larger than 4 billion weights. The one with 8 billion did not fit on the free GPU.
 - The random checks in daily work are built (`GET /quality`), but nobody has used the service for months. An error rate of 5% would show after about 400 documents, 2% after about 1,800.
 
-Three of these can be answered on a free GPU: one larger trained model against the pair, an even larger one without training, and a second training with other forms kept away.
-[`notebooks/open_questions_on_a_free_gpu.ipynb`](../notebooks/open_questions_on_a_free_gpu.ipynb) does all three. It has not run yet. It can show whether the numbers
-hold, not raise them.
+The larger model and the second training ran on a free Kaggle GPU with [`notebooks/open_questions_on_a_free_gpu.ipynb`](../notebooks/open_questions_on_a_free_gpu.ipynb), in the 12 hours that one run may take.
 
 ## 9. Questions to expect
 
@@ -323,5 +373,6 @@ python scripts/11_pdf_words.py both models/small-pdf           # what may pass, 
 python scripts/14_leakage_checks.py models/small-pdf           # about 1 minute
 python scripts/15_more_metrics.py models/small-pdf
 python scripts/16_hard_questions.py models/small-pdf
+python scripts/18_free_gpu_answers.py                          # after the second notebook
 ```
 The readings of the vision model (`results/pages-after.jsonl`) contain text of the benchmark, so they are not published. `notebooks/train_on_colab.ipynb` makes them.

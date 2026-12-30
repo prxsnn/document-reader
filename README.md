@@ -12,8 +12,10 @@ This reader decides **which values can skip the person**, and notices when it me
   A rule joined them before any training. With the labels exactly as published, 41 of the 989 differ, 38 of them such half dates.)
 - **The money.** In 76% of the documents the contract number, both dates and the total pass. In 42% all line amounts pass too, because they add up to the total.
 - **No document is finished without a person yet.** The program names and dates inside the invoice lines are always checked.
-- **Two readers.** A small layout model reads words and places. A fine-tuned Qwen3-VL-2B looks at the picture. Alone, the first may pass only 40% of the
-  values, and the second none. What both agree on is safe enough to pass.
+- **Two readers.** A small layout model reads words and places. A fine-tuned Qwen3-VL-2B looks at the picture. Alone, each may pass only 40% of the
+  values: numbers, but no names. What both agree on is safe enough to pass. A vision model of twice the size, alone, also stops at 40%.
+- **A weak spot: the proof needs more documents.** I trained everything a second time with other forms kept away. The reading was about as good, but 1% **could not be proved**, so nothing would pass there.
+  About 100 documents to set the limits are too few, see [below](#is-it-luck-or-leakage).
 - **New forms.** The layout model alone would pass 73% of the numbers there, and **1 in 5 of those is wrong**. With both readers it is 1 in 34. That is still too many, so
   a guard that recognises forms sends new ones to a person.
 - **Benchmark.** 64.5 on Google's hard test for this data. LayoutLMv2, a much larger layout model, has 46.3.
@@ -117,8 +119,18 @@ On original PDFs, with at most 1% errors allowed. The limits were set on 97 othe
 | Both, no guard | 53.0% | 11 of 370 (3.0%) |
 | Both, with guard | 0.4% | 0 of 3 |
 
-- **The vision model alone may pass nothing.** It is right more often, but some of its mistakes are very sure, so no limit could be proved at 1%. The gain comes from comparing two readers that
-  fail in different ways: among its 989 surest values, the layout model has 20 wrong, the vision model 9, and the pair 3.
+- **One reader alone gets stuck at the names**, also a larger one. All of them on the same values, each with its own limits at 1%:
+
+| Known forms, all header values | Pass | Wrong among them | Wrong among its 989 surest |
+| --- | ---: | ---: | ---: |
+| Layout model alone | 39.6% | 3 of 474 | 20 |
+| Vision model alone, 2 billion weights | 39.9% | 3 of 477 | 9 |
+| Vision model alone, **4 billion** weights | 40.1% | 2 of 480 | 6 |
+| **Layout model and 2 billion (the service)** | **82.7%** | **3 of 989** | **3** |
+| Layout model and 4 billion | 82.3% | 3 of 984 | |
+
+For the 4 billion this hangs on one station name that can be read two ways. If it counts as right, that model alone passes 81%, with 9 of 971 wrong. More in [`docs/EVALUATION.md`](docs/EVALUATION.md), section 5.
+
 - **What each step does:**
 
 ![What each step of the rule adds](results/figures/steps.png)
@@ -135,8 +147,10 @@ I tried to break this result.
 - **Leakage.** Only 2 of 140 test documents share a contract with training. For names that training never saw, 69% pass instead of 83%, with 1 of 180 wrong.
 - **A lucky division?** I divided the documents 1,000 other ways. In 42% of them no limit for the numbers could be proved, and on average only 66% passed. The cause was **one document
   whose two dates have no label**, although they stand on the page. With the three wrong labels corrected, a limit can be proved every time, and 84% pass on average (81 to 87%).
-- **Other forms kept away?** So far only for the small reader. Trained again with a second choice of forms, it reads known forms about as well (91.8%), but **alone it could not keep the 1% promise there**. Two scanned pages had a wrong digit in the PDF's own
-  text, which only a reader of the picture can notice. The vision model read both right. For the pair, this test still needs a GPU.
+- **Other forms kept away? Here the promise fails.** I trained both models again with a second choice of forms. They read about as well: the vision model gets 96.0% of the header fields on known forms and 85.9% on new ones. But **1% could not be proved, so nothing would pass**.
+  To prove 1% you need 299 values without a mistake. There were only 281 numbers that may pass, because one form prints no campaign dates. And 4 labels among the surest values are missing or cut.
+  With the looser limit of 5%, 84% pass and 10 of 685 differ from the labels (1.5%). On the pages, 4 of them are not right.
+- **So what is safe to say?** The 83% is the result of the split that I had fixed first. How well the models read holds on both. The proof of 1% needs 130 documents or more, with labels checked by hand, and for names perhaps more than that.
 - **Are the "right" ones right?** 100 random passed values were compared with the original pages. All 100 were right.
 - **More documents.** The same limits on all 231 documents that no model was trained on: 2 of 812 numbers and 1 of 904 names and addresses differ from the labels.
 

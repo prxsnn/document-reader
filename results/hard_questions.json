@@ -365,6 +365,108 @@
    ]
   }
  },
+ "would examples in the question do it too?": {
+  "known forms, fine-tuned, strict": {
+   "documents": 32,
+   "header": 0.9375,
+   "whole lines": 0.709,
+   "line amounts": 0.9226,
+   "line start dates": 0.83
+  },
+  "known forms, fine-tuned, patient": {
+   "documents": 32,
+   "header": 0.9375,
+   "whole lines": 0.638,
+   "line amounts": 0.9226,
+   "line start dates": 0.8292
+  },
+  "known forms, as published, two examples shown, strict": {
+   "documents": 32,
+   "header": 0.6972,
+   "whole lines": 0.1053,
+   "line amounts": 0.3945,
+   "line start dates": 0.6156
+  },
+  "known forms, as published, two examples shown, patient": {
+   "documents": 32,
+   "header": 0.6972,
+   "whole lines": 0.105,
+   "line amounts": 0.3938,
+   "line start dates": 0.6252,
+   "header, how far behind the fine-tuned one": [
+    0.185,
+    0.297
+   ]
+  },
+  "known forms, as published, strict": {
+   "documents": 32,
+   "header": 0.6569,
+   "whole lines": 0.0,
+   "line amounts": 0.1286,
+   "line start dates": 0.1484
+  },
+  "known forms, as published, patient": {
+   "documents": 32,
+   "header": 0.6752,
+   "whole lines": 0.0037,
+   "line amounts": 0.5252,
+   "line start dates": 0.7466,
+   "header, how far behind the fine-tuned one": [
+    0.216,
+    0.311
+   ]
+  },
+  "new forms, fine-tuned, strict": {
+   "documents": 40,
+   "header": 0.8127,
+   "whole lines": 0.2064,
+   "line amounts": 0.8723,
+   "line start dates": 0.7825
+  },
+  "new forms, fine-tuned, patient": {
+   "documents": 40,
+   "header": 0.8127,
+   "whole lines": 0.1157,
+   "line amounts": 0.8386,
+   "line start dates": 0.7441
+  },
+  "new forms, as published, two examples shown, strict": {
+   "documents": 40,
+   "header": 0.6481,
+   "whole lines": 0.0395,
+   "line amounts": 0.5629,
+   "line start dates": 0.5434
+  },
+  "new forms, as published, two examples shown, patient": {
+   "documents": 40,
+   "header": 0.6481,
+   "whole lines": 0.0372,
+   "line amounts": 0.5434,
+   "line start dates": 0.5263,
+   "header, how far behind the fine-tuned one": [
+    0.11,
+    0.219
+   ]
+  },
+  "new forms, as published, strict": {
+   "documents": 40,
+   "header": 0.6408,
+   "whole lines": 0.0247,
+   "line amounts": 0.1875,
+   "line start dates": 0.2033
+  },
+  "new forms, as published, patient": {
+   "documents": 40,
+   "header": 0.6408,
+   "whole lines": 0.0171,
+   "line amounts": 0.6876,
+   "line start dates": 0.7076,
+   "header, how far behind the fine-tuned one": [
+    0.13,
+    0.219
+   ]
+  }
+ },
  "random checks": {
   "values that pass per document": 7.4,
   "clean checks that prove the promise": 299,

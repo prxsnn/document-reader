@@ -19,7 +19,7 @@ Every number comes from `results/`. Say only what you can defend. The long versi
 >
 > **What surprised me.** On forms it has never seen, the first model is just as sure and wrong 1 time in 5. A better model did not fix that, it only made more values pass. So a guard recognises the form first, and a new form goes to a person.
 >
-> **What it can't do.** No invoice is finished without a person yet. The money is: in 76% of the documents the number, dates and total pass, and in 42% all line amounts too.
+> **What it can't do.** No invoice is finished without a person yet. The money is: in 76% of the documents the number, dates and total pass, and in 42% all line amounts too. And when I trained everything again with other forms kept away, the reading was as good, but the 1% could not be proved. 100 documents are too few for that proof.
 
 **In 30 seconds:** the problem, the two witnesses, "83% skip the person, 3 of 989 differ from the labels", and the new forms.
 
@@ -54,8 +54,23 @@ I didn't trust them. The three differences were looked up on the pages, and the 
 I drew the documents for the limits 1,000 other ways. In 42% of the cases the 1% could not be proved. That scared me. Then I saw that these were exactly the cases with one certain document, the one whose dates have no label. With the three wrong labels corrected it always works, and 84% pass on average, 81 to 87%.
 
 - **"Why can one document do that?"** To prove "at most 1%" with no mistake you need 299 values. With one mistake 473, with two 628. 97 documents have about 350 numbers. So there is no room for even one.
-- **"And the models, are they one run?"** For the pair, yes. The small model I trained again with other forms kept away. It read known forms nearly as well (92 instead of 94%). But alone, it could not keep the 1% promise there. That was the most useful bad news I got, see the next line. The vision model needs a GPU for the second run. The notebook is ready.
-- **"Why did it fail?"** *Picture: a photo with a wrong caption.* On two scanned pages, the text stored inside the PDF has one wrong digit in the contract number: the page shows a 3, the text says 9. A model that reads the words sees only the caption. The vision model looks at the photo, and it read both right. That is my best argument for two readers.
+- **"And the models, are they one run?"** No, two. See the next question. It is the most honest one in this pack.
+
+### You trained it twice. Was the second result the same?
+
+*Picture: a bridge test. The bridge holds, but you had too few trucks to prove how much.*
+
+No, and I say it before they find it. I trained both models again with other forms kept away. **The reading was as good:** the vision model has 96.0% of the header fields on known forms, against 96.4%. **The promise failed:** at 1% no limit could be proved, so nothing would have passed.
+
+- **"Why?"** To prove 1% I need 299 values without one mistake. In the second choice there is a form without campaign dates, so only 281 numbers could pass at all. And four of the surest values have a label that is missing or cut.
+- **"So the readers were right and the labels wrong?"** Mostly, not always. With a limit of 5%, 84% pass and 10 of 685 differ from the labels. I looked at all ten pages. Six are right. Four are not: once both readers were sure that there is no agency, and it was printed there.
+- **"Then your 83% is luck?"** The reading is not. The proof partly is: 100 documents to set the limits are at the edge, and the first choice fell on the good side. That is why both results stand in the README.
+- **"Why do you still show the 83% first?"** I fixed that before the second run: the first choice is the headline, the second stands next to it, whatever it says. Choosing afterwards would be cheating in both directions.
+- **"How would you fix it?"** 150 to 200 documents for the limits, with the labels checked by hand first. With 130 and corrected labels, the numbers could be proved in all of 1,000 divisions, the names only in 27%. So I would start a customer with numbers and let people check the names.
+
+### Why did the small model fail alone on the second choice?
+
+- **The reason.** *Picture: a photo with a wrong caption.* On two scanned pages, the text stored inside the PDF has one wrong digit in the contract number: the page shows a 3, the text says 9. A model that reads the words sees only the caption. The vision model looks at the photo, and it read both right. That is my best argument for two readers.
 
 ### Is there leakage?
 
@@ -102,8 +117,8 @@ LMDX is a large language model. Mine has 23 million weights and reads a page in 
 
 On 40 documents each: header fields from 66 to 95% on known forms, and from 64 to 81% on new ones. Whole lines from 0 to 71%, but that one flatters me. When I read the untrained model's text with patience, it had 53% of the line amounts already, only in the wrong format. After training 93%.
 
-- **"Would a better prompt do it too?"** Partly, for the format. I did not test examples in the prompt, so I can't say how much.
-- **"Why not a big model from an API?"** Three reasons to own a small one: invoices don't leave the company, the cost per page is fixed, and I get a chance for every token. But I haven't measured a big one on these documents. If it reads better, it can replace the second reader, and the approval works the same.
+- **"Would a better prompt do it too?"** Hardly, with this small model. I showed it two pages with their right answers first. On 40 new forms, header fields went from 64.1 to 64.8%, training brings 81.3%. Whole lines went from 2.5 to 4%. A larger model may use examples better. The one with 8 billion weights did not fit on the free GPU.
+- **"Why not a big model from an API?"** Three reasons to own a small one: invoices don't leave the company, the cost per page is fixed, and I get a chance for every token. But I haven't measured a really big one on these documents, only one of twice the size. If it reads better, it can replace the second reader, and the approval works the same.
 
 ### Did it learn to read, or did it learn the forms by heart?
 
@@ -121,12 +136,21 @@ So I looked only at the 40 documents whose forms it never saw. 36 are read bette
 
 First, why two at all: in 13 of 589 documents the contract number stored inside the PDF is not the one of the label. A reader of words can't see that, a reader of pictures can.
 
-Then the numbers. Half of it I can prove. Let each reader pass the same number of values, its 989 surest. The layout model alone has 20 wrong ones, the vision model alone 9, both together 3. And alone, the vision model could not prove any limit.
+Then I tested it. I trained a model of twice the size, 4 billion weights, on the same 200 documents, and gave every reader its own limits from the same 100.
 
-The other half is open: a **larger** single model. It would read better. But my problem is not how often it is wrong, it is whether it knows when. One model that is sure and wrong has nobody who objects.
+| Known forms, at most 1% wrong | Passes | Wrong |
+| --- | ---: | ---: |
+| Layout model alone | 40% | 3 of 474 |
+| Vision model alone, 2 billion | 40% | 3 of 477 |
+| Vision model alone, **4 billion** | 40% | 2 of 480 |
+| **The two small ones together** | **83%** | **3 of 989** |
 
-- **"How would you test it?"** Train a model with 4 billion weights on the same 200 documents, give it its own limits from the same 100, and compare what passes at 1%. The notebook for that is ready (`notebooks/open_questions_on_a_free_gpu.ipynb`).
-- **"And if the larger one wins?"** Then I take it as the second reader and keep the small one, because that costs nothing. Or I drop the small one, if the pair is not better.
+All single readers stop at the same place: numbers pass, names don't. Each has a sure mistake in a name, and nobody objects. My problem is not how often a model is wrong, it is whether it knows when.
+
+- **"Is that a clear win?"** Be careful here. For the larger model it hangs on one station name that can be read two ways. If it counts as right, that model alone passes 81%. But then 9 of 971 are wrong, three times as many as with the pair. So I say: the pair makes fewer sure mistakes.
+- **"Why not put the larger one into the pair?"** I tried. 82% pass, the same. It costs twice the memory and more than twice the training time.
+- **"And a really large one?"** Not tested. The one with 8 billion weights did not fit on the free GPU.
+- **"Did this test change anything you had said before?"** Yes. I had written that the vision model alone may pass nothing. It was judged more strictly than the pair: dates without a label counted against it only. Now all are judged on the same values, and it passes 40%.
 - **"They differ. Why not take the surer one?"** I counted: on known forms it is right in 73 of 101 such cases. Without a limit, 28 more wrong values would pass. In 14 cases neither is right. So a person looks, always.
 
 ### Only nine known forms. Why not simple templates?
@@ -229,7 +253,7 @@ service gets.
 
 **How sure is a text model of a value?** Each token has a chance. I take the lowest one in the value, plus the token after it, which shows that the model was done. A chain is as strong as its weakest link.
 
-**The vision model reads better. Why not use it alone?** It could pass nothing. A few of its mistakes are as sure as its right answers. The small one alone passes 40%, both together 83%. The gain is in the comparison.
+**The vision model reads better. Why not use it alone?** Alone it passes 40%, the same as the small one: the numbers, but no names. A few of its mistakes in names are as sure as its right answers. Both together pass 83%. The gain is in the comparison.
 
 **Can it invent values?** The vision model can. So a value that is not found among the printed words counts half, and the other reader must agree.
 
@@ -259,7 +283,7 @@ flowchart LR
 
 ### Why Qwen3-VL-2B?
 
-It reads whole pages, its licence is free (Apache 2.0), and it can be trained on a free GPU with 16 GB. I did not compare it with the 4B or 8B version. That is a gap, and the notebook for it is ready.
+It reads whole pages, its licence is free (Apache 2.0), and it can be trained on a free GPU with 16 GB. I also trained the one with 4 billion weights. It reads header fields equally well (96.4% on known forms, 82.5 against 81.3% on 40 new ones) and whole lines a little better (84 against 82%), for twice the memory and more than twice the training time. So the small one stays. The one with 8 billion did not fit on the free GPU.
 
 ### What does 2B mean, and how much memory is that?
 
@@ -345,7 +369,7 @@ Practise these out loud. Answer first, then open the hint.
 4. "6% of the known forms are rejected too. Isn't that waste?" <details><summary>Hint</summary>Yes, it is the price, and it is a setting. Compare the cost of a look with the cost of a wrong payment.</details>
 5. "TV ads? We do insurance claims." <details><summary>Hint</summary>Other fields and labels: about 200 documents to train, 100 to 200 for the limits, and those checked by hand. The method does not know what an advertiser is.</details>
 6. "Which part did you write yourself?" <details><summary>Hint</summary>Be honest about the assistant. Then offer to write `choose_limit` on the whiteboard.</details>
-7. "What would you do with one more month?" <details><summary>Hint</summary>New documents that nobody has looked at. Test the sum rule on new forms. Correct the line labels, so that a limit for lines can be tried. A second training with other forms kept away.</details>
+7. "What would you do with one more month?" <details><summary>Hint</summary>New documents that nobody has looked at. Test the sum rule on new forms. 150 to 200 of them for the limits, with labels checked by hand, because the second training could not prove 1%. Correct the line labels, so that a limit for lines can be tried.</details>
 
 ## 13. The numbers on one page
 
@@ -355,7 +379,8 @@ Practise these out loud. Answer first, then open the hint.
 | Header values that pass, known forms | **83%** (989 of 1,196), documents drawn again: 78 to 87% |
 | Differ from the labels | **3 of 989** (0.3%, at most 0.8%); on the page all 3 right |
 | 100 random passed values, looked up | 100 right |
-| Layout model alone, vision model alone | 40%, nothing |
+| One reader alone: layout model, vision model, vision model of twice the size | 40%, 40%, 40% |
+| Trained again with other forms kept away | reading as good (96.0% known, 85.9% new); 1% **not provable**; at 5%: 84% pass, 10 of 685 differ, 4 really wrong |
 | Number, dates and total pass | 76% of the documents |
 | The same and all line amounts | 42% of the documents |
 | New forms without the guard | layout model 19% wrong, both 3.0% wrong |

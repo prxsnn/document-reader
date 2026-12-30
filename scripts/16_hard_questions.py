@@ -294,30 +294,43 @@ MODELS = {
     "fine-tuned": "after",
 }
 seen = {t: pages_by(n) for t, n in MODELS.items() if Path(f"results/pages-{n}.jsonl").exists()}
-rng, compared = np.random.default_rng(0), {}
-for part in ("test", "new"):
-    whole = [{n for n, p in s.items() if len(p) == len(documents[n].pages)} for s in seen.values()]
-    same = [n for n in names[part] if all(n in w for w in whole)]
-    wanted = [documents[n] for n in same]
-    draws, tuned = rng.integers(0, len(same), (2000, len(same))), None
-    for title, pages in reversed(seen.items()):
-        for how, take in (("strict", reading), ("patient", patient)):
-            texts = {n: plain(take(pages[n])) for n in same}
-            score, inside = f1(wanted, texts), item_fields_f1(wanted, texts)
-            row = compared[f"{PARTS[part]}, {title}, {how}"] = {
-                "documents": len(same), "header": round(score["header"], 4), "whole lines": round(score["line_item"], 4),
-                "line amounts": round(inside["sub_amount"], 4), "line start dates": round(inside["program_start_date"], 4),
-            }  # fmt: skip
-            if how == "patient":
-                tables = np.array([counts(d, *texts[d.name]) for d in wanted])
-                drawn = np.array([summary(tables[k].sum(0))["header"] for k in draws])
-                tuned = drawn if title == "fine-tuned" else tuned
-                if title != "fine-tuned":
-                    gap = np.percentile(tuned - drawn, [2.5, 97.5])
-                    row["header, how far behind the fine-tuned one"] = [
-                        round(float(g), 3) for g in gap
-                    ]
-out["the model before training: format or ability?"] = compared
+
+
+def ability(seen: dict) -> dict:
+    """The models in `seen` on the documents that all of them have read completely."""
+    rng, compared = np.random.default_rng(0), {}
+    for part in ("test", "new"):
+        whole = [
+            {n for n, p in s.items() if len(p) == len(documents[n].pages)} for s in seen.values()
+        ]
+        same = [n for n in names[part] if all(n in w for w in whole)]
+        wanted = [documents[n] for n in same]
+        draws, tuned = rng.integers(0, len(same), (2000, len(same))), None
+        for title, pages in reversed(seen.items()):
+            for how, take in (("strict", reading), ("patient", patient)):
+                texts = {n: plain(take(pages[n])) for n in same}
+                score, inside = f1(wanted, texts), item_fields_f1(wanted, texts)
+                row = compared[f"{PARTS[part]}, {title}, {how}"] = {
+                    "documents": len(same), "header": round(score["header"], 4), "whole lines": round(score["line_item"], 4),
+                    "line amounts": round(inside["sub_amount"], 4), "line start dates": round(inside["program_start_date"], 4),
+                }  # fmt: skip
+                if how == "patient":
+                    tables = np.array([counts(d, *texts[d.name]) for d in wanted])
+                    drawn = np.array([summary(tables[k].sum(0))["header"] for k in draws])
+                    tuned = drawn if title == "fine-tuned" else tuned
+                    if title != "fine-tuned":
+                        gap = np.percentile(tuned - drawn, [2.5, 97.5])
+                        row["header, how far behind the fine-tuned one"] = [
+                            round(float(g), 3) for g in gap
+                        ]
+    return compared
+
+
+out["the model before training: format or ability?"] = ability(
+    {t: seen[t] for t in ("as published", "fine-tuned")}
+)
+if len(seen) > 2:  # fewer documents, since the run on the free GPU stopped before the longest pages
+    out["would examples in the question do it too?"] = ability(seen)
 
 # 9. The random checks: how many documents until a broken promise shows?
 passed = sum(not r["why"] for r in test) / sum(own == "test" for own, *_ in readings.values())

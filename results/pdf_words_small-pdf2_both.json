@@ -1,0 +1,513 @@
+{
+ "least": 0.4909656516806789,
+ "1% allowed": {
+  "limits": {
+   "numbers": null,
+   "texts": null,
+   "lines": null
+  },
+  "valid": {
+   "numbers, no guard": {
+    "cases": 367,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "numbers, guard": {
+    "cases": 347,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, no guard": {
+    "cases": 475,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, guard": {
+    "cases": 450,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, no guard": {
+    "cases": 1733,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 1554,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  },
+  "test": {
+   "numbers, no guard": {
+    "cases": 354,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "numbers, guard": {
+    "cases": 342,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, no guard": {
+    "cases": 460,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, guard": {
+    "cases": 445,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, no guard": {
+    "cases": 1163,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 1117,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  },
+  "new": {
+   "numbers, no guard": {
+    "cases": 915,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "numbers, guard": {
+    "cases": 24,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, no guard": {
+    "cases": 1155,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, guard": {
+    "cases": 30,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, no guard": {
+    "cases": 2929,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 65,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  }
+ },
+ "2% allowed": {
+  "limits": {
+   "numbers": 0.9992524085125227,
+   "texts": null,
+   "lines": null
+  },
+  "valid": {
+   "numbers, no guard": {
+    "cases": 367,
+    "approved": 0.7984,
+    "passed": 293,
+    "wrong": 1,
+    "error": 0.0034,
+    "error_at_most": 0.0161
+   },
+   "numbers, guard": {
+    "cases": 347,
+    "approved": 0.7657,
+    "passed": 281,
+    "wrong": 1,
+    "error": 0.0036,
+    "error_at_most": 0.0168
+   },
+   "texts, no guard": {
+    "cases": 475,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, guard": {
+    "cases": 450,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, no guard": {
+    "cases": 1733,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 1554,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  },
+  "test": {
+   "numbers, no guard": {
+    "cases": 354,
+    "approved": 0.8277,
+    "passed": 293,
+    "wrong": 4,
+    "error": 0.0137,
+    "error_at_most": 0.031
+   },
+   "numbers, guard": {
+    "cases": 342,
+    "approved": 0.822,
+    "passed": 291,
+    "wrong": 4,
+    "error": 0.0137,
+    "error_at_most": 0.0312
+   },
+   "texts, no guard": {
+    "cases": 460,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, guard": {
+    "cases": 445,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, no guard": {
+    "cases": 1163,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 1117,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  },
+  "new": {
+   "numbers, no guard": {
+    "cases": 915,
+    "approved": 0.541,
+    "passed": 495,
+    "wrong": 14,
+    "error": 0.0283,
+    "error_at_most": 0.0439
+   },
+   "numbers, guard": {
+    "cases": 24,
+    "approved": 0.024,
+    "passed": 22,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 0.1273
+   },
+   "texts, no guard": {
+    "cases": 1155,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "texts, guard": {
+    "cases": 30,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, no guard": {
+    "cases": 2929,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 65,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  }
+ },
+ "5% allowed": {
+  "limits": {
+   "numbers": 0.9992524085125227,
+   "texts": 0.3138166702876347,
+   "lines": null
+  },
+  "valid": {
+   "numbers, no guard": {
+    "cases": 367,
+    "approved": 0.7984,
+    "passed": 293,
+    "wrong": 1,
+    "error": 0.0034,
+    "error_at_most": 0.0161
+   },
+   "numbers, guard": {
+    "cases": 347,
+    "approved": 0.7657,
+    "passed": 281,
+    "wrong": 1,
+    "error": 0.0036,
+    "error_at_most": 0.0168
+   },
+   "texts, no guard": {
+    "cases": 475,
+    "approved": 0.8358,
+    "passed": 397,
+    "wrong": 7,
+    "error": 0.0176,
+    "error_at_most": 0.0329
+   },
+   "texts, guard": {
+    "cases": 450,
+    "approved": 0.8042,
+    "passed": 382,
+    "wrong": 7,
+    "error": 0.0183,
+    "error_at_most": 0.0341
+   },
+   "lines, no guard": {
+    "cases": 1733,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 1554,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  },
+  "test": {
+   "numbers, no guard": {
+    "cases": 354,
+    "approved": 0.8277,
+    "passed": 293,
+    "wrong": 4,
+    "error": 0.0137,
+    "error_at_most": 0.031
+   },
+   "numbers, guard": {
+    "cases": 342,
+    "approved": 0.822,
+    "passed": 291,
+    "wrong": 4,
+    "error": 0.0137,
+    "error_at_most": 0.0312
+   },
+   "texts, no guard": {
+    "cases": 460,
+    "approved": 0.8696,
+    "passed": 400,
+    "wrong": 6,
+    "error": 0.015,
+    "error_at_most": 0.0294
+   },
+   "texts, guard": {
+    "cases": 445,
+    "approved": 0.8565,
+    "passed": 394,
+    "wrong": 6,
+    "error": 0.0152,
+    "error_at_most": 0.0298
+   },
+   "lines, no guard": {
+    "cases": 1163,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 1117,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  },
+  "new": {
+   "numbers, no guard": {
+    "cases": 915,
+    "approved": 0.541,
+    "passed": 495,
+    "wrong": 14,
+    "error": 0.0283,
+    "error_at_most": 0.0439
+   },
+   "numbers, guard": {
+    "cases": 24,
+    "approved": 0.024,
+    "passed": 22,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 0.1273
+   },
+   "texts, no guard": {
+    "cases": 1155,
+    "approved": 0.7212,
+    "passed": 833,
+    "wrong": 4,
+    "error": 0.0048,
+    "error_at_most": 0.011
+   },
+   "texts, guard": {
+    "cases": 30,
+    "approved": 0.0251,
+    "passed": 29,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 0.0981
+   },
+   "lines, no guard": {
+    "cases": 2929,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   },
+   "lines, guard": {
+    "cases": 65,
+    "approved": 0.0,
+    "passed": 0,
+    "wrong": 0,
+    "error": 0.0,
+    "error_at_most": 1.0
+   }
+  }
+ },
+ "valid": {
+  "documents": 100,
+  "with text in the PDF": 95,
+  "known": 90,
+  "words from the scanner": null,
+  "words from the PDF": {
+   "header": 0.9318,
+   "line_item": 0.7284,
+   "micro": 0.7903
+  },
+  "pictures": null,
+  "not judged": 13
+ },
+ "test": {
+  "documents": 95,
+  "with text in the PDF": 92,
+  "known": 89,
+  "words from the scanner": null,
+  "words from the PDF": {
+   "header": 0.9422,
+   "line_item": 0.696,
+   "micro": 0.7908
+  },
+  "pictures": null,
+  "not judged": 14
+ },
+ "new": {
+  "documents": 246,
+  "with text in the PDF": 231,
+  "known": 6,
+  "words from the scanner": null,
+  "words from the PDF": {
+   "header": 0.8507,
+   "line_item": 0.7062,
+   "micro": 0.7587
+  },
+  "pictures": null,
+  "not judged": 9
+ }
+}

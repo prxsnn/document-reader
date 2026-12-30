@@ -26,12 +26,13 @@ python scripts/01_new_forms.py     # groups the forms and makes the harder test
 | `15_more_metrics.py models/small-pdf` | Calibration, how good the order is, and the rules for blanks | 1 minute |
 | `16_hard_questions.py models/small-pdf` | What each part of the rule adds, whole documents, line amounts, forms | 1 minute |
 | `17_simple_baseline.py models/small-pdf` | Templates without learning, for comparison | 1 minute |
+| `18_free_gpu_answers.py` | One larger model against the pair, and the second training | 1 minute |
 
 With a GPU, scripts 05 and 06 run in [`notebooks/train_on_colab.ipynb`](../notebooks/train_on_colab.ipynb). A second notebook,
 [`open_questions_on_a_free_gpu.ipynb`](../notebooks/open_questions_on_a_free_gpu.ipynb), trains a larger model to compare it with the
-pair, tries an even larger one without training, and trains once more with other forms kept away.
+pair, shows examples to an untrained one, and trains once more with other forms kept away. It takes about 12 hours on Kaggle.
 
-Scripts 14 to 17 need the readings of script 11 (for `train` too) and `results/pages-after.jsonl`. These hold text of the benchmark's documents, so they stay on
+Scripts 14 to 18 need the readings of script 11 (for `train` too) and `results/pages-after.jsonl`, script 18 also the pages of the second notebook. These hold text of the benchmark's documents, so they stay on
 your computer. For the second choice of forms, add `forms2` at the end of scripts 10 and 11.
 
 The benchmark's scoring files for script 04 are in

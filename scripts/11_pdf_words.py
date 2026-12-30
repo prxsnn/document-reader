@@ -35,6 +35,7 @@ kind = sys.argv.pop() if sys.argv[-1] == "forms2" else "forms"
 step, folder = sys.argv[1], Path(sys.argv[2])
 other = sys.argv[3] if step in ("vision", "both") and len(sys.argv) > 3 else ""
 documents, names = load("data/ad-buy-form"), split("data/ad-buy-form", kind)
+pairs: dict = {}  # what both readers say together, by document
 SEEN = Path(f"results/pages-{other or ('after' if kind == 'forms' else 'after-2')}.jsonl")
 
 
@@ -60,12 +61,22 @@ def score(readings, truth):
     return {k: round(result[k], 4) for k in ("header", "line_item", "micro")}
 
 
+def unjudged(document, reading, field):
+    """Can the labels not judge this value? Where they cannot judge the pair, they judge no reader.
+
+    The vision model alone names no place on the page. So a missing label would count as its mistake, and
+    not as one of the pair. That made it look worse than it is until I noticed.
+    """
+    reading = pairs.get(document.name, reading)
+    return scanner_missed(document, field, reading.header[field])
+
+
 def judged(document, reading):
     """The decisions that the labels can judge."""
     return [
         c
         for c in cases(document, reading)
-        if c.field == "line_item" or not scanner_missed(document, c.field, reading.header[c.field])
+        if c.field == "line_item" or not unjudged(document, reading, c.field)
     ]
 
 
@@ -100,7 +111,9 @@ def with_vision(parts, alone):
                 continue  # another vision model may have read fewer documents
             rows = sorted(pages[n].items())
             seen = join_pages([read_page(r["text"], r["pieces"], k) for k, r in rows])
-            joined[part][n] = document, seen if alone else combine(small, seen, document.pages)
+            if small:
+                pairs[n] = combine(small, seen, document.pages)
+            joined[part][n] = document, seen if alone else pairs[n]
     return joined
 
 
@@ -160,9 +173,9 @@ def compare():
             "words from the PDF": score({n: reading for n, (_, reading) in found.items()}, truth),
             "pictures": pictures(part, found),
             "not judged": sum(
-                scanner_missed(document, field, value)
+                unjudged(document, reading, field)
                 for document, reading in found.values()
-                for field, value in reading.header.items()
+                for field in reading.header
             ),
         }
     limits = json.dumps(result["1% allowed"]["limits"])

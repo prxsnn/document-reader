@@ -1,0 +1,1805 @@
+{
+ "first choice of forms, vision model with 2 billion weights": {
+  "layout model": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.4999306856034509,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 474,
+     "share": 0.3963,
+     "wrong": 3,
+     "wrong at most": 0.0163
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.0008793978444448501,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 3,
+     "wrong at most": 0.0162
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.0008793978444448501,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 3,
+     "wrong at most": 0.0162
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.4999306856034509,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 474,
+     "share": 0.3963,
+     "wrong": 1,
+     "wrong at most": 0.01
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.0008793978444448501,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 1,
+     "wrong at most": 0.0099
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.0008793978444448501,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 1,
+     "wrong at most": 0.0099
+    }
+   },
+   "wrong among its 989 surest values": 20,
+   "the same, labels corrected": 17,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 357,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": 356
+    },
+    "texts": {
+     "values that may pass": 460,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       51,
+       "937edb5d",
+       "advertiser"
+      ],
+      [
+       85,
+       "0458e5e4",
+       "product"
+      ],
+      [
+       105,
+       "b4d7c406",
+       "agency"
+      ],
+      [
+       208,
+       "28efc804",
+       "advertiser"
+      ]
+     ],
+     "next mistake at place": 313
+    }
+   },
+   "1,000 other divisions": {
+    "92 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.571,
+      "texts": 0.012
+     },
+     "share that passes, of known forms": 0.2469,
+     "range": [
+      0.0,
+      0.4317
+     ],
+     "wrong among them": 0.0061
+    },
+    "92 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 0.012
+     },
+     "share that passes, of known forms": 0.4289,
+     "range": [
+      0.4146,
+      0.4334
+     ],
+     "wrong among them": 0.0018
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": 0.4999306856034509,
+     "texts": null
+    },
+    "values": 1196,
+    "pass": 474,
+    "share": 0.3963,
+    "wrong": 3,
+    "wrong at most": 0.0163
+   }
+  },
+  "vision model": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 3,
+     "wrong at most": 0.0162
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": 0.9999287969
+     },
+     "values": 1196,
+     "pass": 680,
+     "share": 0.5686,
+     "wrong": 3,
+     "wrong at most": 0.0114
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": 0.0013055223424320271
+     },
+     "values": 1196,
+     "pass": 1107,
+     "share": 0.9256,
+     "wrong": 29,
+     "wrong at most": 0.0355
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 1,
+     "wrong at most": 0.0099
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": 0.9999287969
+     },
+     "values": 1196,
+     "pass": 680,
+     "share": 0.5686,
+     "wrong": 1,
+     "wrong at most": 0.007
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": 0.0013055223424320271
+     },
+     "values": 1196,
+     "pass": 1107,
+     "share": 0.9256,
+     "wrong": 26,
+     "wrong at most": 0.0324
+    }
+   },
+   "wrong among its 989 surest values": 9,
+   "the same, labels corrected": 7,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 353,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 460,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       163,
+       "61b76c06",
+       "property"
+      ]
+     ],
+     "next mistake at place": 377
+    }
+   },
+   "1,000 other divisions": {
+    "92 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.571,
+      "texts": 0.039
+     },
+     "share that passes, of known forms": 0.2599,
+     "range": [
+      0.0,
+      0.4663
+     ],
+     "wrong among them": 0.0057
+    },
+    "92 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 0.039
+     },
+     "share that passes, of known forms": 0.4418,
+     "range": [
+      0.4167,
+      0.8711
+     ],
+     "wrong among them": 0.0015
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": 0.86258,
+     "texts": 0.96322
+    },
+    "values": 1196,
+    "pass": 1006,
+    "share": 0.8411,
+    "wrong": 9,
+    "wrong at most": 0.0156
+   }
+  },
+  "vision model, value must be in the PDF's text": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 471,
+     "share": 0.3938,
+     "wrong": 2,
+     "wrong at most": 0.0133
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 471,
+     "share": 0.3938,
+     "wrong": 2,
+     "wrong at most": 0.0133
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": 0.0013055223424320271
+     },
+     "values": 1196,
+     "pass": 942,
+     "share": 0.7876,
+     "wrong": 15,
+     "wrong at most": 0.0244
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 471,
+     "share": 0.3938,
+     "wrong": 0,
+     "wrong at most": 0.0063
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 471,
+     "share": 0.3938,
+     "wrong": 0,
+     "wrong at most": 0.0063
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.86258,
+      "texts": 0.0013055223424320271
+     },
+     "values": 1196,
+     "pass": 942,
+     "share": 0.7876,
+     "wrong": 13,
+     "wrong at most": 0.0219
+    }
+   },
+   "wrong among its 989 surest values": 9,
+   "the same, labels corrected": 7,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 347,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 338,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       109,
+       "61b76c06",
+       "property"
+      ]
+     ],
+     "next mistake at place": 301
+    }
+   },
+   "1,000 other divisions": {
+    "92 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.571,
+      "texts": 0.103
+     },
+     "share that passes, of known forms": 0.2765,
+     "range": [
+      0.0,
+      0.7853
+     ],
+     "wrong among them": 0.0053
+    },
+    "92 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 0.103
+     },
+     "share that passes, of known forms": 0.456,
+     "range": [
+      0.411,
+      0.79
+     ],
+     "wrong among them": 0.001
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": 0.86258,
+     "texts": 0.85823098506442
+    },
+    "values": 1196,
+    "pass": 896,
+    "share": 0.7492,
+    "wrong": 7,
+    "wrong at most": 0.0146
+   }
+  },
+  "the pair": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.9939931091067743,
+      "texts": 0.9910931825526548
+     },
+     "values": 1196,
+     "pass": 989,
+     "share": 0.8269,
+     "wrong": 3,
+     "wrong at most": 0.0078
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9939931091067743,
+      "texts": 0.07493791241447412
+     },
+     "values": 1196,
+     "pass": 1026,
+     "share": 0.8579,
+     "wrong": 6,
+     "wrong at most": 0.0115
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.9939931091067743,
+      "texts": 0.07493791241447412
+     },
+     "values": 1196,
+     "pass": 1026,
+     "share": 0.8579,
+     "wrong": 6,
+     "wrong at most": 0.0115
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.9939931091067743,
+      "texts": 0.9910931825526548
+     },
+     "values": 1196,
+     "pass": 989,
+     "share": 0.8269,
+     "wrong": 0,
+     "wrong at most": 0.003
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9939931091067743,
+      "texts": 0.07493791241447412
+     },
+     "values": 1196,
+     "pass": 1026,
+     "share": 0.8579,
+     "wrong": 3,
+     "wrong at most": 0.0075
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.9939931091067743,
+      "texts": 0.07493791241447412
+     },
+     "values": 1196,
+     "pass": 1026,
+     "share": 0.8579,
+     "wrong": 3,
+     "wrong at most": 0.0075
+    }
+   },
+   "wrong among its 989 surest values": 5,
+   "the same, labels corrected": 3,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 347,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 418,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": 381
+    }
+   },
+   "1,000 other divisions": {
+    "92 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.571,
+      "texts": 1.0
+     },
+     "share that passes, of known forms": 0.6974,
+     "range": [
+      0.4385,
+      0.9067
+     ],
+     "wrong among them": 0.003
+    },
+    "92 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 1.0
+     },
+     "share that passes, of known forms": 0.8866,
+     "range": [
+      0.8654,
+      0.921
+     ],
+     "wrong among them": 0.0011
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": 0.9939931091067743,
+     "texts": 0.9910931825526548
+    },
+    "values": 1196,
+    "pass": 989,
+    "share": 0.8269,
+    "wrong": 3,
+    "wrong at most": 0.0078
+   }
+  }
+ },
+ "first choice of forms, vision model with 4 billion weights": {
+  "layout model": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.4999306856034509,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 474,
+     "share": 0.3963,
+     "wrong": 3,
+     "wrong at most": 0.0163
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.0008793978444448501,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 3,
+     "wrong at most": 0.0162
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.0008793978444448501,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 3,
+     "wrong at most": 0.0162
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.4999306856034509,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 474,
+     "share": 0.3963,
+     "wrong": 1,
+     "wrong at most": 0.01
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.0008793978444448501,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 1,
+     "wrong at most": 0.0099
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.0008793978444448501,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 477,
+     "share": 0.3988,
+     "wrong": 1,
+     "wrong at most": 0.0099
+    }
+   },
+   "wrong among its 989 surest values": 20,
+   "the same, labels corrected": 17,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 357,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": 356
+    },
+    "texts": {
+     "values that may pass": 460,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       51,
+       "937edb5d",
+       "advertiser"
+      ],
+      [
+       85,
+       "0458e5e4",
+       "product"
+      ],
+      [
+       105,
+       "b4d7c406",
+       "agency"
+      ],
+      [
+       208,
+       "28efc804",
+       "advertiser"
+      ]
+     ],
+     "next mistake at place": 313
+    }
+   },
+   "1,000 other divisions": {
+    "92 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.571,
+      "texts": 0.012
+     },
+     "share that passes, of known forms": 0.2469,
+     "range": [
+      0.0,
+      0.4317
+     ],
+     "wrong among them": 0.0061
+    },
+    "92 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 0.012
+     },
+     "share that passes, of known forms": 0.4289,
+     "range": [
+      0.4146,
+      0.4334
+     ],
+     "wrong among them": 0.0018
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": 0.4999306856034509,
+     "texts": null
+    },
+    "values": 1196,
+    "pass": 474,
+    "share": 0.3963,
+    "wrong": 3,
+    "wrong at most": 0.0163
+   }
+  },
+  "vision model": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 480,
+     "share": 0.4013,
+     "wrong": 2,
+     "wrong at most": 0.0131
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": 0.99989
+     },
+     "values": 1196,
+     "pass": 727,
+     "share": 0.6079,
+     "wrong": 5,
+     "wrong at most": 0.0144
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": 0.0047599967684359866
+     },
+     "values": 1196,
+     "pass": 1110,
+     "share": 0.9281,
+     "wrong": 29,
+     "wrong at most": 0.0355
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 480,
+     "share": 0.4013,
+     "wrong": 0,
+     "wrong at most": 0.0062
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": 0.99989
+     },
+     "values": 1196,
+     "pass": 727,
+     "share": 0.6079,
+     "wrong": 3,
+     "wrong at most": 0.0106
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": 0.0047599967684359866
+     },
+     "values": 1196,
+     "pass": 1110,
+     "share": 0.9281,
+     "wrong": 26,
+     "wrong at most": 0.0324
+    }
+   },
+   "wrong among its 989 surest values": 6,
+   "the same, labels corrected": 4,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 353,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 460,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       191,
+       "61b76c06",
+       "property"
+      ]
+     ],
+     "next mistake at place": 362
+    }
+   },
+   "1,000 other divisions": {
+    "92 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.571,
+      "texts": 0.058
+     },
+     "share that passes, of known forms": 0.2689,
+     "range": [
+      0.0,
+      0.8461
+     ],
+     "wrong among them": 0.005
+    },
+    "92 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 0.058
+     },
+     "share that passes, of known forms": 0.4522,
+     "range": [
+      0.421,
+      0.8612
+     ],
+     "wrong among them": 0.0007
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": 0.014271155811199953,
+     "texts": 0.9936955381
+    },
+    "values": 1196,
+    "pass": 971,
+    "share": 0.8119,
+    "wrong": 9,
+    "wrong at most": 0.0161
+   }
+  },
+  "vision model, value must be in the PDF's text": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 475,
+     "share": 0.3972,
+     "wrong": 2,
+     "wrong at most": 0.0132
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 475,
+     "share": 0.3972,
+     "wrong": 2,
+     "wrong at most": 0.0132
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": 0.008167043192055998
+     },
+     "values": 1196,
+     "pass": 947,
+     "share": 0.7918,
+     "wrong": 11,
+     "wrong at most": 0.0192
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 475,
+     "share": 0.3972,
+     "wrong": 0,
+     "wrong at most": 0.0063
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": null
+     },
+     "values": 1196,
+     "pass": 475,
+     "share": 0.3972,
+     "wrong": 0,
+     "wrong at most": 0.0063
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.014271155811199953,
+      "texts": 0.008167043192055998
+     },
+     "values": 1196,
+     "pass": 947,
+     "share": 0.7918,
+     "wrong": 9,
+     "wrong at most": 0.0165
+    }
+   },
+   "wrong among its 989 surest values": 6,
+   "the same, labels corrected": 4,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 348,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 341,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       135,
+       "61b76c06",
+       "property"
+      ],
+      [
+       293,
+       "bb29bb00",
+       "property"
+      ]
+     ],
+     "next mistake at place": 300
+    }
+   },
+   "1,000 other divisions": {
+    "92 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.571,
+      "texts": 0.147
+     },
+     "share that passes, of known forms": 0.295,
+     "range": [
+      0.0,
+      0.8004
+     ],
+     "wrong among them": 0.0053
+    },
+    "92 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 0.147
+     },
+     "share that passes, of known forms": 0.4758,
+     "range": [
+      0.4146,
+      0.8039
+     ],
+     "wrong among them": 0.0011
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": 0.014271155811199953,
+     "texts": null
+    },
+    "values": 1196,
+    "pass": 475,
+    "share": 0.3972,
+    "wrong": 2,
+    "wrong at most": 0.0132
+   }
+  },
+  "the pair": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.9987024923726564,
+      "texts": 0.9963930279427484
+     },
+     "values": 1196,
+     "pass": 984,
+     "share": 0.8227,
+     "wrong": 3,
+     "wrong at most": 0.0079
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9987024923726564,
+      "texts": 0.13733886978397403
+     },
+     "values": 1196,
+     "pass": 1037,
+     "share": 0.8671,
+     "wrong": 7,
+     "wrong at most": 0.0126
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.9987024923726564,
+      "texts": 0.13733886978397403
+     },
+     "values": 1196,
+     "pass": 1037,
+     "share": 0.8671,
+     "wrong": 7,
+     "wrong at most": 0.0126
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": 0.9987024923726564,
+      "texts": 0.9963930279427484
+     },
+     "values": 1196,
+     "pass": 984,
+     "share": 0.8227,
+     "wrong": 0,
+     "wrong at most": 0.003
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9987024923726564,
+      "texts": 0.13733886978397403
+     },
+     "values": 1196,
+     "pass": 1037,
+     "share": 0.8671,
+     "wrong": 4,
+     "wrong at most": 0.0088
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.9987024923726564,
+      "texts": 0.13733886978397403
+     },
+     "values": 1196,
+     "pass": 1037,
+     "share": 0.8671,
+     "wrong": 4,
+     "wrong at most": 0.0088
+    }
+   },
+   "wrong among its 989 surest values": 2,
+   "the same, labels corrected": 0,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 352,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 418,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [],
+     "next mistake at place": 381
+    }
+   },
+   "1,000 other divisions": {
+    "92 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.571,
+      "texts": 1.0
+     },
+     "share that passes, of known forms": 0.7008,
+     "range": [
+      0.4417,
+      0.9096
+     ],
+     "wrong among them": 0.0032
+    },
+    "92 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 1.0
+     },
+     "share that passes, of known forms": 0.8888,
+     "range": [
+      0.8677,
+      0.919
+     ],
+     "wrong among them": 0.0012
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": 0.9987024923726564,
+     "texts": 0.9963930279427484
+    },
+    "values": 1196,
+    "pass": 984,
+    "share": 0.8227,
+    "wrong": 3,
+    "wrong at most": 0.0079
+   }
+  }
+ },
+ "second choice of forms, both trained again": {
+  "layout model": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": null,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 0,
+     "share": 0.0,
+     "wrong": 0,
+     "wrong at most": null
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9984227050344332,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 237,
+     "share": 0.2912,
+     "wrong": 2,
+     "wrong at most": 0.0263
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.0010351719004517612,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 300,
+     "share": 0.3686,
+     "wrong": 4,
+     "wrong at most": 0.0303
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": null,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 0,
+     "share": 0.0,
+     "wrong": 0,
+     "wrong at most": null
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9984227050344332,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 237,
+     "share": 0.2912,
+     "wrong": 0,
+     "wrong at most": 0.0126
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.0010351719004517612,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 300,
+     "share": 0.3686,
+     "wrong": 0,
+     "wrong at most": 0.0099
+    }
+   },
+   "wrong among its 673 surest values": 18,
+   "the same, labels corrected": 13,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 296,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       222,
+       "d49f6141",
+       "contract_num"
+      ],
+      [
+       280,
+       "4add49ba",
+       "contract_num"
+      ],
+      [
+       295,
+       "3bbc5269",
+       "contract_num"
+      ],
+      [
+       296,
+       "3b728cb0",
+       "contract_num"
+      ]
+     ],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 450,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       26,
+       "1948bb0c",
+       "agency"
+      ],
+      [
+       58,
+       "d02b547f",
+       "tv_address"
+      ],
+      [
+       67,
+       "a8e33c91",
+       "advertiser"
+      ],
+      [
+       70,
+       "9294d8b3",
+       "property"
+      ],
+      [
+       129,
+       "b47d90c5",
+       "tv_address"
+      ],
+      [
+       154,
+       "0de9c0d5",
+       "advertiser"
+      ],
+      [
+       188,
+       "38a1ec3a",
+       "property"
+      ],
+      [
+       207,
+       "e5e2f343",
+       "advertiser"
+      ],
+      [
+       266,
+       "416628d6",
+       "advertiser"
+      ],
+      [
+       276,
+       "97411d42",
+       "property"
+      ],
+      [
+       280,
+       "315cf871",
+       "advertiser"
+      ],
+      [
+       286,
+       "315cf871",
+       "property"
+      ],
+      [
+       296,
+       "7c7f5c86",
+       "tv_address"
+      ]
+     ],
+     "next mistake at place": 363
+    }
+   },
+   "1,000 other divisions": {
+    "90 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.027,
+      "texts": 0.0
+     },
+     "share that passes, of known forms": 0.0099,
+     "range": [
+      0.0,
+      0.3405
+     ],
+     "wrong among them": 0.0228
+    },
+    "90 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 0.261,
+      "texts": 0.0
+     },
+     "share that passes, of known forms": 0.0955,
+     "range": [
+      0.0,
+      0.3728
+     ],
+     "wrong among them": 0.0055
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": null,
+     "texts": null
+    },
+    "values": 814,
+    "pass": 0,
+    "share": 0.0,
+    "wrong": 0,
+    "wrong at most": null
+   }
+  },
+  "vision model": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": null,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 0,
+     "share": 0.0,
+     "wrong": 0,
+     "wrong at most": null
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9997,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 187,
+     "share": 0.2297,
+     "wrong": 2,
+     "wrong at most": 0.0333
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.90749,
+      "texts": 0.999997969052704
+     },
+     "values": 814,
+     "pass": 343,
+     "share": 0.4214,
+     "wrong": 4,
+     "wrong at most": 0.0265
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": null,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 0,
+     "share": 0.0,
+     "wrong": 0,
+     "wrong at most": null
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.90749,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 296,
+     "share": 0.3636,
+     "wrong": 0,
+     "wrong at most": 0.0101
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.90749,
+      "texts": 0.999988833124864
+     },
+     "values": 814,
+     "pass": 364,
+     "share": 0.4472,
+     "wrong": 1,
+     "wrong at most": 0.013
+    }
+   },
+   "wrong among its 673 surest values": 8,
+   "the same, labels corrected": 3,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 287,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       185,
+       "4add49ba",
+       "contract_num"
+      ]
+     ],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 450,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       65,
+       "d02b547f",
+       "tv_address"
+      ],
+      [
+       85,
+       "38a1ec3a",
+       "property"
+      ],
+      [
+       108,
+       "0617c152",
+       "product"
+      ],
+      [
+       109,
+       "5d8fb479",
+       "advertiser"
+      ],
+      [
+       137,
+       "b47d90c5",
+       "tv_address"
+      ],
+      [
+       163,
+       "61b76c06",
+       "property"
+      ],
+      [
+       284,
+       "48845b9d",
+       "property"
+      ]
+     ],
+     "next mistake at place": 340
+    }
+   },
+   "1,000 other divisions": {
+    "90 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.016,
+      "texts": 0.0
+     },
+     "share that passes, of known forms": 0.0057,
+     "range": [
+      0.0,
+      0.0
+     ],
+     "wrong among them": 0.0178
+    },
+    "90 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 0.21,
+      "texts": 0.007
+     },
+     "share that passes, of known forms": 0.0778,
+     "range": [
+      0.0,
+      0.3606
+     ],
+     "wrong among them": 0.0009
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": null,
+     "texts": null
+    },
+    "values": 814,
+    "pass": 0,
+    "share": 0.0,
+    "wrong": 0,
+    "wrong at most": null
+   }
+  },
+  "vision model, value must be in the PDF's text": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": null,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 0,
+     "share": 0.0,
+     "wrong": 0,
+     "wrong at most": null
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.99971,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 185,
+     "share": 0.2273,
+     "wrong": 2,
+     "wrong at most": 0.0336
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.90749,
+      "texts": 0.99997154607216
+     },
+     "values": 814,
+     "pass": 361,
+     "share": 0.4435,
+     "wrong": 6,
+     "wrong at most": 0.0325
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": null,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 0,
+     "share": 0.0,
+     "wrong": 0,
+     "wrong at most": null
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.90749,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 293,
+     "share": 0.36,
+     "wrong": 0,
+     "wrong at most": 0.0102
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.90749,
+      "texts": 0.59864
+     },
+     "values": 814,
+     "pass": 634,
+     "share": 0.7789,
+     "wrong": 8,
+     "wrong at most": 0.0227
+    }
+   },
+   "wrong among its 673 surest values": 8,
+   "the same, labels corrected": 3,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 281,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       182,
+       "4add49ba",
+       "contract_num"
+      ]
+     ],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 336,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       83,
+       "0617c152",
+       "product"
+      ],
+      [
+       121,
+       "61b76c06",
+       "property"
+      ],
+      [
+       224,
+       "48845b9d",
+       "property"
+      ],
+      [
+       299,
+       "aba15a10",
+       "product"
+      ]
+     ],
+     "next mistake at place": 302
+    }
+   },
+   "1,000 other divisions": {
+    "90 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.004,
+      "texts": 0.001
+     },
+     "share that passes, of known forms": 0.0018,
+     "range": [
+      0.0,
+      0.0
+     ],
+     "wrong among them": 0.0222
+    },
+    "90 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 0.089,
+      "texts": 0.015
+     },
+     "share that passes, of known forms": 0.0364,
+     "range": [
+      0.0,
+      0.3495
+     ],
+     "wrong among them": 0.0035
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": null,
+     "texts": null
+    },
+    "values": 814,
+    "pass": 0,
+    "share": 0.0,
+    "wrong": 0,
+    "wrong at most": null
+   }
+  },
+  "the pair": {
+   "promise": {
+    "1% allowed": {
+     "limits": {
+      "numbers": null,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 0,
+     "share": 0.0,
+     "wrong": 0,
+     "wrong at most": null
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9992524085125227,
+      "texts": null
+     },
+     "values": 814,
+     "pass": 291,
+     "share": 0.3575,
+     "wrong": 4,
+     "wrong at most": 0.0312
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.9992524085125227,
+      "texts": 0.3138166702876347
+     },
+     "values": 814,
+     "pass": 685,
+     "share": 0.8415,
+     "wrong": 10,
+     "wrong at most": 0.0246
+    }
+   },
+   "promise, labels corrected": {
+    "1% allowed": {
+     "limits": {
+      "numbers": null,
+      "texts": 0.9996315567573214
+     },
+     "values": 814,
+     "pass": 318,
+     "share": 0.3907,
+     "wrong": 2,
+     "wrong at most": 0.0197
+    },
+    "2% allowed": {
+     "limits": {
+      "numbers": 0.9992524085125227,
+      "texts": 0.9331091200647702
+     },
+     "values": 814,
+     "pass": 680,
+     "share": 0.8354,
+     "wrong": 4,
+     "wrong at most": 0.0134
+    },
+    "5% allowed": {
+     "limits": {
+      "numbers": 0.9992524085125227,
+      "texts": 0.3138166702876347
+     },
+     "values": 814,
+     "pass": 685,
+     "share": 0.8415,
+     "wrong": 4,
+     "wrong at most": 0.0133
+    }
+   },
+   "wrong among its 673 surest values": 8,
+   "the same, labels corrected": 3,
+   "can 1% be proved": {
+    "numbers": {
+     "values that may pass": 281,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       242,
+       "4add49ba",
+       "contract_num"
+      ]
+     ],
+     "next mistake at place": null
+    },
+    "texts": {
+     "values that may pass": 382,
+     "needed without a mistake": 299,
+     "mistakes among the surest 299": [
+      [
+       126,
+       "d02b547f",
+       "tv_address"
+      ],
+      [
+       241,
+       "0617c152",
+       "product"
+      ],
+      [
+       247,
+       "b47d90c5",
+       "tv_address"
+      ]
+     ],
+     "next mistake at place": 309
+    }
+   },
+   "1,000 other divisions": {
+    "90 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.003,
+      "texts": 0.012
+     },
+     "share that passes, of known forms": 0.0061,
+     "range": [
+      0.0,
+      0.0
+     ],
+     "wrong among them": 0.0205
+    },
+    "130 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.259,
+      "texts": 0.013
+     },
+     "share that passes, of known forms": 0.0862,
+     "range": [
+      0.0,
+      0.3487
+     ],
+     "wrong among them": 0.0173
+    },
+    "150 documents set the limits": {
+     "a limit could be proved": {
+      "numbers": 0.156,
+      "texts": 0.002
+     },
+     "share that passes, of known forms": 0.0501,
+     "range": [
+      0.0,
+      0.3475
+     ],
+     "wrong among them": 0.0267
+    },
+    "90 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 0.08,
+      "texts": 0.252
+     },
+     "share that passes, of known forms": 0.1315,
+     "range": [
+      0.0,
+      0.4936
+     ],
+     "wrong among them": 0.0069
+    },
+    "130 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 0.268
+     },
+     "share that passes, of known forms": 0.4499,
+     "range": [
+      0.3333,
+      0.7712
+     ],
+     "wrong among them": 0.0019
+    },
+    "150 documents set the limits, labels corrected": {
+     "a limit could be proved": {
+      "numbers": 1.0,
+      "texts": 0.156
+     },
+     "share that passes, of known forms": 0.4113,
+     "range": [
+      0.3205,
+      0.7393
+     ],
+     "wrong among them": 0.0018
+    }
+   },
+   "promise, if the one arguable station name counts as right": {
+    "limits": {
+     "numbers": null,
+     "texts": null
+    },
+    "values": 814,
+    "pass": 0,
+    "share": 0.0,
+    "wrong": 0,
+    "wrong at most": null
+   }
+  }
+ }
+}

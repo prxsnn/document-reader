@@ -258,8 +258,8 @@ so works alone when no GPU is free, and because it learns a new form from 10 doc
 
 It is tempting: let the surer reader win and more values pass. I counted on the known forms. The readers differ in 101 values. The surer one is right in 73 of them, so without a limit 28 more wrong values would pass. In 14 cases neither is right. So a person looks, always.
 
-**Is the pair worth it at all?** Among its 989 surest values, the layout model alone has 20 wrong, the vision model alone 9, both with the service's rules 3. **Why not one larger model instead?** I don't know yet whether it would do as well. It is the first question in
-`notebooks/open_questions_on_a_free_gpu.ipynb`: a model with 4 billion weights, the same 200 documents, its own limits from the same 100. **What decides:** the share of values that pass at 1%, on the same 134 documents. The number in the README stays the one of the pair, whatever comes out.
+**Is the pair worth it at all?** Among its 989 surest values, the layout model alone has 20 wrong, the vision model alone 9, both with the service's rules 3. **Why not one larger model instead?** When I wrote this entry I did not know. So I fixed the test before running it: a model with 4 billion weights, the same 200 documents, its own limits from the same 100. **What decides:** the share of values that pass at 1%, on the same 134 documents. The number in the
+README stays the one of the pair, whatever comes out. The answer is in entry 37.
 
 ## 36. A second choice of forms, and a wrong digit inside the PDF
 
@@ -269,3 +269,24 @@ The main result rests on one choice of forms to keep away. So I kept other ones 
 
 **What I decided:** the service stays as it is. With both readers such a value goes to a person, because they differ. Without a GPU the small reader works alone, with limits that held on the first choice. **Why not switch that off?** A careful customer should do it (`null` for the limits in `limits.json`): then
 nothing passes while the GPU is away. I say it in the README instead of hiding it. **What I learned:** a second split is worth more than a tenth metric.
+
+## 37. Two small readers stay, one larger model does not replace them
+
+**The test:** Qwen3-VL with 4 billion weights, trained like the one with 2 billion (`notebooks/open_questions_on_a_free_gpu.ipynb`, scored by `scripts/18_free_gpu_answers.py`). Alone it passes 40.1% at 1%, the pair 82.7%. Inside the pair it changes nothing (82.3%).
+
+**What I decided:** nothing changes in the service. **Why not take the 4 billion into the pair anyway?** It reads the header fields equally well (96.4%) and whole lines a little better (84.3 against 81.9%). For that it needs twice the memory and more than twice the training time.
+**What speaks against my result:** for the larger model alone it hangs on one station name that can be read two ways. If that counts as right, it passes 81%, but with 9 of 971 wrong instead of 3 of 989. So the honest sentence is "the pair makes fewer sure mistakes", not "a larger model is useless".
+
+**A mistake that this uncovered:** I had written that the vision model alone may pass nothing. Six dates without a label counted against it, and not against the pair, because only the pair can say where on the page it read them. Now every reader is judged on the same values, and the
+vision model alone gets 39.9%. **What I learned:** when a comparison comes out as clearly as "83 against nothing", check first whether both sides were measured in the same way.
+
+## 38. With other forms kept away, the 1% cannot be proved
+
+I trained both models again with the second choice of forms. The reading holds (vision model 96.0% of the header fields on known forms, 85.9% on new ones). The promise does not: no limit could be proved at 1%, so nothing would pass. At 5%, 84% pass and 10 of 685 differ from the labels.
+
+**Why?** 1% needs 299 values without a mistake. One form prints no campaign dates, so only 281 numbers could pass at all. And four of the surest values have a label that is missing or cut.
+
+**What I decided:** the 83% stays the headline, because I had fixed that rule before the run, and this result stands next to it in the README. The limits in the service stay too. They come from the first choice, where the proof worked. **Why not put both choices together and publish the mean?**
+They are two different systems with other training documents. A mean of "83%" and "nothing" describes neither. **Why not just take 2% or 5%?** Then I would choose the promise after seeing the result.
+
+**What I would do for a real customer:** 150 to 200 documents for the limits, with labels checked by hand first. With 130 and corrected labels, a limit for the numbers could be proved in all of 1,000 divisions. For names only in 27%, so names would stay with a person at first.
